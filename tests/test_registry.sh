@@ -48,12 +48,17 @@ test_case "helium menu glyph is the bundled starburst"
 run_lib 'browser_menu_glyph helium | od -An -tx1 | tr -d " \n"'
 assert_eq "ee808b" "$OUT" "U+E00B"
 
-test_case "only helium needs a bundled icon font"
+test_case "helium and vivaldi both use bundled icon fonts"
 run_lib 'menu_icon_fonts'
-assert_eq "OmarchyHeliumIcon" "$OUT"
+assert_eq "OmarchyHeliumIcon
+OmarchyVivaldiIcon" "$OUT"
 
-test_case "rows without a menu glyph fall back to the notification glyph"
+test_case "vivaldi menu glyph is the bundled circular-V mark"
 run_lib 'browser_menu_glyph vivaldi | od -An -tx1 | tr -d " \n"'
+assert_eq "ee8480" "$OUT" "U+E100"
+
+test_case "vivaldi notification glyph remains the Nerd Font codepoint"
+run_lib 'browser_glyph vivaldi | od -An -tx1 | tr -d " \n"'
 assert_eq "f3b08aaf" "$OUT"
 
 test_case "purge paths stay inside HOME"

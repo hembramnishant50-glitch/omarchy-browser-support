@@ -31,6 +31,7 @@ run_cli doctor
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "managed block present"
 assert_contains "$OUT" "icon font installed: OmarchyHeliumIcon"
+assert_contains "$OUT" "icon font installed: OmarchyVivaldiIcon"
 assert_contains "$OUT" "menu file parses and merges cleanly"
 
 # ---------------------------------------------------------------------------

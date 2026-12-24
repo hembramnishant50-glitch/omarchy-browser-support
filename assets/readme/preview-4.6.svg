@@ -19,7 +19,7 @@
 
   <!-- Top title -->
   <text x="44" y="42" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="18" font-weight="750" fill="#F6F8FF">Omarchy 4.6.2 Preview</text>
-  <text x="1156" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12" fill="#8C99BF">Super+Space › Install › Browser · CLI v2.0.0</text>
+  <text x="1156" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12" fill="#8C99BF">Super+Space › Install › Browser · CLI v2.1.0</text>
 
   <!-- Left panel: Omarchy 4.6.2 Menu mockup -->
   <g transform="translate(44, 66)">
@@ -62,17 +62,13 @@
       <text x="330" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#9AA8D8">U+E00B</text>
     </g>
 
-    <!-- Vivaldi (disabled + checkmark example) -->
+    <!-- Vivaldi (disabled + checkmark example, real circular-V mark) -->
     <g transform="translate(20, 258)" opacity="0.44">
-      <g transform="translate(22, 18)">
-        <circle r="8.2" fill="none" stroke="#CDD6F4" stroke-width="1.4"/>
-        <circle r="3" fill="#CDD6F4"/>
-        <line x1="0" y1="-3" x2="7.2" y2="-3" stroke="#CDD6F4" stroke-width="1.4" stroke-linecap="round"/>
-        <line x1="-2.6" y1="1.5" x2="-6.2" y2="-4.6" stroke="#CDD6F4" stroke-width="1.4" stroke-linecap="round"/>
-        <line x1="2.6" y1="1.5" x2="-1" y2="7.6" stroke="#CDD6F4" stroke-width="1.4" stroke-linecap="round"/>
+      <g transform="translate(11.5, 7.5) scale(0.9)">
+        <path fill-rule="evenodd" d="M11.832 3a9 9 0 0 1 6.49 2.648 9 9 0 0 1 0 12.704A9 9 0 1 1 11.832 3ZM7.568 7.496a1.433 1.433 0 0 0-.142.004A1.5 1.5 0 0 0 6.21 9.75l1.701 3c.93 1.582 1.839 3.202 2.791 4.822a1.417 1.417 0 0 0 1.41.75 1.5 1.5 0 0 0 1.223-.81l4.447-7.762A1.56 1.56 0 0 0 18 8.768a1.5 1.5 0 1 0-2.828.914 2.513 2.513 0 0 1 .256 1.119v.246a2.393 2.393 0 0 1-2.52 2.13 2.348 2.348 0 0 1-1.965-1.214c-.307-.51-.6-1.035-.9-1.553-.42-.72-.826-1.41-1.246-2.16a1.433 1.433 0 0 0-1.229-.754Z" fill="#CDD6F4"/>
       </g>
       <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Vivaldi  ✓</text>
-      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#CDD6F4">disabled</text>
+      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#CDD6F4">U+E100</text>
     </g>
   </g>
 
@@ -126,5 +122,5 @@
   </g>
 
   <!-- Caption -->
-  <text x="44" y="410" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#6F7DA6">Illustrated preview (mocked layout + v2.0.0 CLI output) · Managed rows: Helium &amp; Vivaldi (6 menu rows)</text>
+  <text x="44" y="410" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#6F7DA6">Illustrated preview (mocked layout + v2.1.0 CLI output) · Managed rows: Helium &amp; Vivaldi (6 menu rows)</text>
 </svg>

@@ -4,13 +4,17 @@
       <stop stop-color="#080B16"/>
       <stop offset="1" stop-color="#11182F"/>
     </linearGradient>
-    <linearGradient id="heliumCard" x1="120" y1="96" x2="400" y2="296" gradientUnits="userSpaceOnUse">
+    <linearGradient id="heliumCard" x1="114" y1="96" x2="414" y2="298" gradientUnits="userSpaceOnUse">
       <stop stop-color="#3450D1" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#1A244A" stop-opacity="0.55"/>
     </linearGradient>
+    <linearGradient id="vivaldiCard" x1="450" y1="96" x2="750" y2="298" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF3939" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#2D1622" stop-opacity="0.55"/>
+    </linearGradient>
     <linearGradient id="rule" x1="40" y1="0" x2="1160" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#5B74FF" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#5B74FF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#EF3939" stop-opacity="0.55"/>
     </linearGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.04"/>
@@ -23,13 +27,13 @@
 
   <!-- Header -->
   <text x="44" y="48" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="750" fill="#F6F8FF" letter-spacing="-0.4">Menu Font Icons</text>
-  <text x="44" y="72" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#98A5C9">Omarchy 4.6.2 · bundled OmarchyHeliumIcon TTF + Nerd Font + omarchy font</text>
+  <text x="44" y="72" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#98A5C9">Omarchy 4.6.2 · bundled OmarchyHeliumIcon + OmarchyVivaldiIcon TTFs</text>
 
   <!-- Badge top-right -->
-  <rect x="944" y="34" width="212" height="30" rx="15" fill="#5B74FF" fill-opacity="0.16" stroke="#5B74FF" stroke-opacity="0.4"/>
-  <text x="1050" y="53" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#B9C8FF">2 managed · 1 stock mark</text>
+  <rect x="936" y="34" width="220" height="30" rx="15" fill="#5B74FF" fill-opacity="0.16" stroke="#5B74FF" stroke-opacity="0.4"/>
+  <text x="1046" y="53" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#B9C8FF">2 custom TTFs · 1 stock mark</text>
 
-  <!-- Card 1: Helium (flagship) -->
+  <!-- Card 1: Helium -->
   <g transform="translate(114, 96)">
     <rect width="300" height="202" rx="16" fill="url(#heliumCard)" stroke="#5B74FF" stroke-opacity="0.65" stroke-width="1.5"/>
     <rect x="228" y="14" width="56" height="20" rx="10" fill="#5B74FF" fill-opacity="0.32"/>
@@ -41,23 +45,22 @@
     <text x="150" y="124" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700" fill="#F6F8FF">Helium</text>
     <text x="150" y="147" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12.5" fill="#B9C8FF">U+E00B</text>
     <text x="150" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#98A5C9">OmarchyHeliumIcon</text>
-    <text x="150" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#6F7DA6">notify: U+F02A0 · repo</text>
+    <text x="150" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#6F7DA6">notify: U+F02A0 · 1.1 KB TTF</text>
   </g>
 
   <!-- Card 2: Vivaldi -->
   <g transform="translate(450, 96)">
-    <rect width="300" height="202" rx="16" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
-    <g transform="translate(150, 68)">
-      <circle r="24" fill="none" stroke="#D9E2FF" stroke-width="3.2"/>
-      <circle r="8.5" fill="#D9E2FF"/>
-      <line x1="0" y1="-8.5" x2="20" y2="-8.5" stroke="#D9E2FF" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="-7.4" y1="4.2" x2="-17.4" y2="-13" stroke="#D9E2FF" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="7.4" y1="4.2" x2="-2.6" y2="21.5" stroke="#D9E2FF" stroke-width="3.2" stroke-linecap="round"/>
+    <rect width="300" height="202" rx="16" fill="url(#vivaldiCard)" stroke="#EF3939" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="228" y="14" width="56" height="20" rx="10" fill="#EF3939" fill-opacity="0.28"/>
+    <text x="256" y="27.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#FFD1D1">CUSTOM</text>
+    <!-- Official Vivaldi circular-V emblem -->
+    <g transform="translate(119, 36) scale(2.6)">
+      <path fill-rule="evenodd" d="M11.832 3a9 9 0 0 1 6.49 2.648 9 9 0 0 1 0 12.704A9 9 0 1 1 11.832 3ZM7.568 7.496a1.433 1.433 0 0 0-.142.004A1.5 1.5 0 0 0 6.21 9.75l1.701 3c.93 1.582 1.839 3.202 2.791 4.822a1.417 1.417 0 0 0 1.41.75 1.5 1.5 0 0 0 1.223-.81l4.447-7.762A1.56 1.56 0 0 0 18 8.768a1.5 1.5 0 1 0-2.828.914 2.513 2.513 0 0 1 .256 1.119v.246a2.393 2.393 0 0 1-2.52 2.13 2.348 2.348 0 0 1-1.965-1.214c-.307-.51-.6-1.035-.9-1.553-.42-.72-.826-1.41-1.246-2.16a1.433 1.433 0 0 0-1.229-.754Z" fill="#FBFCFF"/>
     </g>
     <text x="150" y="124" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700" fill="#F6F8FF">Vivaldi</text>
-    <text x="150" y="147" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12.5" fill="#AEBBDD">U+F02AF</text>
-    <text x="150" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#8C99BF">Nerd Font</text>
-    <text x="150" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#6F7DA6">nf-md-google_chrome · repo</text>
+    <text x="150" y="147" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12.5" fill="#FFB3B3">U+E100</text>
+    <text x="150" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#C49EA6">OmarchyVivaldiIcon</text>
+    <text x="150" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#8A6E75">notify: U+F02AF · 1.2 KB TTF</text>
   </g>
 
   <!-- Card 3: Ladybird (stock Omarchy 4.6) -->
@@ -77,6 +80,6 @@
   </g>
 
   <!-- Footer bar -->
-  <text x="44" y="330" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8C99BF">Stylized vector preview of the menu glyphs · Helium's starburst is taken verbatim from assets/helium-app-icon.svg</text>
+  <text x="44" y="330" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8C99BF">Real brand marks from assets/helium-app-icon.svg and assets/vivaldi-app-icon.svg · byte-reproducible builds</text>
   <text x="1156" y="330" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6F7DA6">run: omarchy restart shell</text>
 </svg>

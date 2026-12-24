@@ -16,8 +16,9 @@
 #   9  icon_font   Optional Qt font family for the menu glyph (shipped in assets/)
 #  10  purge       Space separated paths under $HOME wiped by remove --purge
 #
-# Glyph codepoints (Nerd Font): helium U+F02A0, vivaldi U+F02AF. Helium's menu
-# rows use U+E00B from the bundled OmarchyHeliumIcon font (assets/), so the menu
-# shows the real starburst instead of a generic globe; Vivaldi stays on Nerd Font.
+# Glyph codepoints (Nerd Font): helium U+F02A0, vivaldi U+F02AF. Menu rows use
+# bundled one-glyph icon fonts in assets/: Helium uses U+E00B (OmarchyHeliumIcon)
+# and Vivaldi uses U+E100 (OmarchyVivaldiIcon, unused by Nerd Fonts, Adwaita Sans
+# and Omarchy's font) so both show their real brand marks in the menu.
 helium	Helium	helium-browser-bin	repo	helium-browser	helium.desktop	U+F02A0	U+E00B	OmarchyHeliumIcon	.config/helium .local/share/helium .cache/helium
-vivaldi	Vivaldi	vivaldi,vivaldi-ffmpeg-codecs	repo	vivaldi	vivaldi-stable.desktop,vivaldi.desktop	U+F02AF			.config/vivaldi .cache/vivaldi .local/share/vivaldi
+vivaldi	Vivaldi	vivaldi,vivaldi-ffmpeg-codecs	repo	vivaldi	vivaldi-stable.desktop,vivaldi.desktop	U+F02AF	U+E100	OmarchyVivaldiIcon	.config/vivaldi .cache/vivaldi .local/share/vivaldi

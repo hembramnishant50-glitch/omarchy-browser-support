@@ -6,6 +6,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers/env.sh"
 
 MENU_FILE="$XDG_CONFIG_HOME/omarchy/extensions/omarchy-menu.jsonc"
 FONT="$XDG_DATA_HOME/fonts/OmarchyHeliumIcon.ttf"
+VIVALDI_FONT="$XDG_DATA_HOME/fonts/OmarchyVivaldiIcon.ttf"
 
 menu_rows() { grep -cE '"(install|remove)\.browser\.|"setup\.default\.browser\.' "$MENU_FILE"; }
 
@@ -21,10 +22,13 @@ assert_file_exists "$MENU_FILE"
 assert_eq "6" "$(menu_rows)" "2 browsers × 3 rows"
 assert_contains "$OUT" "6 menu rows ready"
 
-test_case "setup installs the bundled Helium icon font"
+test_case "setup installs the bundled Helium and Vivaldi icon fonts"
 assert_file_exists "$FONT"
-cmp -s "$ROOT/assets/OmarchyHeliumIcon.ttf" "$FONT" || fail "installed font differs from assets/"
+assert_file_exists "$VIVALDI_FONT"
+cmp -s "$ROOT/assets/OmarchyHeliumIcon.ttf" "$FONT" || fail "installed Helium font differs from assets/"
+cmp -s "$ROOT/assets/OmarchyVivaldiIcon.ttf" "$VIVALDI_FONT" || fail "installed Vivaldi font differs from assets/"
 assert_contains "$OUT" "installed menu icon font: OmarchyHeliumIcon"
+assert_contains "$OUT" "installed menu icon font: OmarchyVivaldiIcon"
 assert_contains "$OUT" "restart the Omarchy shell"
 
 test_case "the block is wrapped in markers"
@@ -36,8 +40,9 @@ assert_contains "$(cat "$MENU_FILE")" '"install.browser.helium": {"icon": "",
 assert_contains "$(cat "$MENU_FILE")" '"iconFont": "OmarchyHeliumIcon"'
 assert_eq "3" "$(grep -c '"iconFont": "OmarchyHeliumIcon"' "$MENU_FILE")"
 
-test_case "other rows stay on their Nerd Font glyph"
-assert_not_contains "$(grep '"install.browser.vivaldi"' "$MENU_FILE")" 'iconFont'
+test_case "vivaldi rows use the circular-V mark and its icon font"
+assert_contains "$(cat "$MENU_FILE")" '"install.browser.vivaldi": {"icon": "", "iconFont": "OmarchyVivaldiIcon",'
+assert_eq "3" "$(grep -c '"iconFont": "OmarchyVivaldiIcon"' "$MENU_FILE")"
 
 test_case "setup restores a damaged icon font"
 printf 'not a font\n' >"$FONT"
@@ -153,6 +158,7 @@ run_cli menu status
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "managed block present (6 rows)"
 assert_contains "$OUT" "icon font installed: OmarchyHeliumIcon"
+assert_contains "$OUT" "icon font installed: OmarchyVivaldiIcon"
 assert_contains "$OUT" "validated 6 browser rows"
 
 test_case "status warns when setup has not run"
@@ -168,8 +174,10 @@ run_cli menu teardown
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "removed the managed rows"
 assert_contains "$OUT" "removed menu icon font: OmarchyHeliumIcon"
+assert_contains "$OUT" "removed menu icon font: OmarchyVivaldiIcon"
 assert_eq "0" "$(menu_rows || true)"
 assert_file_missing "$FONT"
+assert_file_missing "$VIVALDI_FONT"
 assert_contains "$(cat "$MENU_FILE")" "{"
 assert_not_contains "$(cat "$MENU_FILE")" "omarchy-browser-support"
 

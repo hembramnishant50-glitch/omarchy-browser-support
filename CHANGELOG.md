@@ -8,6 +8,31 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [2.1.0] — 2026-12-24
+
+Custom **Vivaldi** menu icon font + refreshed Omarchy 4.6.2 preview.
+
+### Added
+
+- **`OmarchyVivaldiIcon`** (`assets/OmarchyVivaldiIcon.ttf`, glyph `U+E100`) —
+  byte-reproducible one-glyph TrueType font built from Vivaldi's official
+  circular-V mark ([`assets/vivaldi-app-icon.svg`](assets/vivaldi-app-icon.svg))
+  via [`assets/build-vivaldi-icon-font.py`](assets/build-vivaldi-icon-font.py).
+  `U+E100` is unused by Nerd Fonts, Adwaita Sans, and Omarchy's own font.
+- Updated `Makefile` `icon` target to rebuild both `OmarchyHeliumIcon.ttf` and
+  `OmarchyVivaldiIcon.ttf` (falling back to `uv run --with fonttools` when
+  `fontTools` is not installed globally).
+
+### Changed
+
+- `lib/browsers.tsv`: Vivaldi menu rows now use `U+E100` with
+  `iconFont: "OmarchyVivaldiIcon"` instead of the generic Chromium swirl
+  (`U+F02AF`).
+- Refreshed `assets/readme/menu.png` with a real Omarchy 4.6.2 screenshot
+  showing Ladybird, Helium dimmed with `✓`, and Vivaldi.
+- Updated `assets/readme/font-icons.svg`, `assets/readme/preview-4.6.svg`,
+  `README.md`, and tests to verify both bundled icon fonts (6 `iconFont` rows).
+
 ## [2.0.0] — 2026-12-24
 
 Streamlined browser registry to **Helium** and **Vivaldi** only.
@@ -123,7 +148,8 @@ dispatcher and a single registry.
 
 - The thirteen per-browser scripts, superseded by the dispatcher and registry.
 
-[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/releases/tag/v1.0.0

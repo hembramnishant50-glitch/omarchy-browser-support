@@ -14,11 +14,11 @@ Bring [Helium](https://helium.computer) and [Vivaldi](https://vivaldi.com) to
 [Omarchy](https://omarchy.org) — installed, removed and switched straight from
 Omarchy's `Super+Space` menu.
 
-[![Version](https://img.shields.io/badge/version-2.0.0-5B74FF?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-5B74FF?style=flat-square)](CHANGELOG.md)
 [![Omarchy 4.6+](https://img.shields.io/badge/Omarchy-4.6%2B-1f6feb?style=flat-square)](https://omarchy.org)
 [![Arch Linux](https://img.shields.io/badge/Arch-Linux-1793d1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea043?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-159%20passing-2ea043?style=flat-square)](tests/run.sh)
+[![Tests](https://img.shields.io/badge/tests-160%20passing-2ea043?style=flat-square)](tests/run.sh)
 [![Shell](https://img.shields.io/badge/shell-bash%204.3%2B-4eaa25?style=flat-square&logo=gnubash&logoColor=white)](bin/omarchy-browsers)
 
 <br>
@@ -40,21 +40,19 @@ Omarchy's `Super+Space` menu.
 
 ## Preview
 
-<p align="center">
-  <img src="assets/readme/preview-4.6.svg" alt="Omarchy 4.6.2 menu and CLI preview showing Install › Browser with Helium starburst, Vivaldi, status and doctor output" width="100%">
-  <br>
-  <sub><b>Omarchy 4.6.2 overview</b> — illustrated <code>Super+Space › Install › Browser</code> menu (with <code>disabled</code> + <code>✓</code> rows) alongside v2.0.0 CLI output.</sub>
-</p>
-
-<details>
-<summary><b>Real Omarchy menu capture (legacy 1.x capture)</b></summary>
-<br>
 <div align="center">
-  <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy's Browser menu with Helium's custom starburst font icon" width="420">
+  <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy 4.6.2 Browser menu showing Ladybird, Helium dimmed with checkmark and starburst, and Vivaldi selected" width="380">
   <br>
-  <sub><b>Real capture</b> — shows Helium's custom starburst font icon rendered inside Omarchy's menu (taken before v2.0 trimmed the list to Helium &amp; Vivaldi).</sub>
+  <sub><b>Real capture (Omarchy 4.6.2)</b> — <code>Super+Space › Install › Browser</code> with Helium's starburst dimmed + <code>✓</code> (<code>disabled</code>), stock Ladybird, and Vivaldi. *(Captured right before Vivaldi's custom <code>OmarchyVivaldiIcon</code> glyph was added in v2.1.0.)*</sub>
 </div>
-</details>
+
+<br>
+
+<p align="center">
+  <img src="assets/readme/preview-4.6.svg" alt="Omarchy 4.6.2 menu and CLI preview showing Install › Browser with Helium starburst, Vivaldi circular-V mark, status and doctor output" width="100%">
+  <br>
+  <sub><b>v2.1.0 overview</b> — illustrated menu with both custom brand glyphs (<code>U+E00B</code> &amp; <code>U+E100</code>) alongside CLI output.</sub>
+</p>
 
 ---
 
@@ -85,7 +83,7 @@ omarchy-browsers default helium
 | | Browser | Package | Source | Command | Desktop ID | `--purge` paths (under `$HOME`) |
 |---|---|---|---|---|---|---|
 | <img src="assets/helium-app-icon.svg" width="18" alt=""> | **Helium** | `helium-browser-bin` | Omarchy repo | `helium-browser` | `helium.desktop` | `.config/helium` `.local/share/helium` `.cache/helium` |
-| ◉ | **Vivaldi** | `vivaldi` + `vivaldi-ffmpeg-codecs` | official repo | `vivaldi` | `vivaldi-stable.desktop` | `.config/vivaldi` `.cache/vivaldi` `.local/share/vivaldi` |
+| <img src="assets/vivaldi-app-icon.svg" width="18" alt=""> | **Vivaldi** | `vivaldi` + `vivaldi-ffmpeg-codecs` | official repo | `vivaldi` | `vivaldi-stable.desktop` | `.config/vivaldi` `.cache/vivaldi` `.local/share/vivaldi` |
 
 Both browsers install directly from official/Omarchy repositories — no AUR
 build required. Omarchy's stock browsers (**Chromium**, **Chrome**, **Brave**,
@@ -97,32 +95,35 @@ supported for `default` switching and removal fallback.
 ## Font icons
 
 <p align="center">
-  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+F02AF in Nerd Font, and stock Ladybird U+E922 in omarchy font" width="100%">
+  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+E100 in OmarchyVivaldiIcon, and stock Ladybird U+E922 in omarchy font" width="100%">
 </p>
 
 Omarchy renders each menu row's `icon` field as **text** in the row font, not
 as an image. A row can override the font family with `iconFont`, which is how
-Helium displays its real starburst logo instead of a generic globe.
+both **Helium** and **Vivaldi** display their real brand marks instead of
+generic glyphs.
 
 | Browser | Menu glyph | Font family | Notification glyph | Notes |
 |---|---|---|---|---|
 | **Helium** | `U+E00B` | `OmarchyHeliumIcon` | `U+F02A0` | Bundled 1.1 KB TTF built from [helium-app-icon.svg](assets/helium-app-icon.svg) |
-| **Vivaldi** | `U+F02AF` | Nerd Font | `U+F02AF` | `nf-md-google_chrome` |
+| **Vivaldi** | `U+E100` | `OmarchyVivaldiIcon` | `U+F02AF` | Bundled 1.2 KB TTF built from [vivaldi-app-icon.svg](assets/vivaldi-app-icon.svg) (unused PUA codepoint) |
 | **Ladybird** *(stock)* | `U+E922` | `omarchy` | `U+E922` | Shipped by Omarchy 4.6 |
 
 > [!IMPORTANT]
-> **Restart the Omarchy shell once** after the first `menu setup`:
+> **Restart the Omarchy shell once** after the first `menu setup` (or after
+> updating from v2.0 so Qt picks up `OmarchyVivaldiIcon`):
 > ```bash
 > omarchy restart shell
 > ```
 > Qt caches its font database at startup. Until you restart, `U+E00B` cannot
 > resolve to `OmarchyHeliumIcon` — on systems with **Adwaita Sans** installed,
 > Qt falls back to its glyph at `U+E00B`, which renders as **`Ḡ`** instead of
-> the Helium starburst.
+> the Helium starburst. (`U+E100` for Vivaldi is unused by Nerd Fonts, Adwaita
+> Sans, and Omarchy's font, so it fails cleanly as tofu until restart.)
 
-The font is byte-reproducible via `assets/build-helium-icon-font.py`
-(`fontTools`), with `lsb=0` and `advance = ink_width` for exact centering. Deep
-dive: [docs/helium-icon.md](docs/helium-icon.md).
+Both fonts are byte-reproducible (`make icon` or `uv run --with fonttools
+python3 assets/build-*-icon-font.py`), with `lsb=0` and `advance = ink_width`
+for exact centering. Deep dive: [docs/helium-icon.md](docs/helium-icon.md).
 
 ---
 
@@ -223,7 +224,8 @@ Super+Space › Setup › Defaults › Browser Helium & Vivaldi (✓ on the curr
 
 - **Never writes to `/usr/share/omarchy`.** Everything lives in `$HOME`.
 - Only touches `~/.config/omarchy/extensions/omarchy-menu.jsonc` (inside its
-  markers), `~/.local/share/fonts/OmarchyHeliumIcon.ttf`, and the
+  markers), `~/.local/share/fonts/OmarchyHeliumIcon.ttf`,
+  `~/.local/share/fonts/OmarchyVivaldiIcon.ttf`, and the
   `~/.local/bin/omarchy-browsers` symlink.
 - Packages install only through `omarchy pkg add` (and custom AUR registry rows
   remain supported via `omarchy pkg aur add`).
@@ -319,7 +321,7 @@ More details in [docs/troubleshooting.md](docs/troubleshooting.md).
 | [docs/adding-a-browser.md](docs/adding-a-browser.md) | add a browser back or add your own |
 | [docs/helium-icon.md](docs/helium-icon.md) | the `U+E00B` glyph, font build, advance-width trap, Qt cache |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | every symptom and its fix |
-| [CHANGELOG.md](CHANGELOG.md) | release history (`2.0.0` — Helium & Vivaldi only) |
+| [CHANGELOG.md](CHANGELOG.md) | release history (`2.1.0` — custom Vivaldi icon + fresh preview) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | test harness, style, pull requests |
 
 ---
@@ -328,7 +330,7 @@ More details in [docs/troubleshooting.md](docs/troubleshooting.md).
 
 - [Omarchy](https://omarchy.org) and DHH for the desktop, menu model, and `omarchy-pkg-*` helpers.
 - [Helium](https://helium.computer) for the browser and official app icon.
-- The Vivaldi project.
+- [Vivaldi](https://vivaldi.com) for the browser and official emblem.
 
 <div align="center">
   <sub>MIT licensed · built for Omarchy 4.6+ on Arch Linux · not affiliated with Omarchy, Helium, or Vivaldi</sub>

@@ -46,9 +46,15 @@ test:
 	@tests/run.sh
 
 icon:
-	@echo "==> rebuilding assets/OmarchyHeliumIcon.ttf"
-	@python3 assets/build-helium-icon-font.py
-	@git status --short assets/OmarchyHeliumIcon.ttf || true
+	@echo "==> rebuilding bundled menu icon fonts"
+	@if python3 -c "import fontTools" 2>/dev/null; then \
+	  python3 assets/build-helium-icon-font.py && python3 assets/build-vivaldi-icon-font.py; \
+	elif command -v uv >/dev/null 2>&1; then \
+	  uv run --with fonttools python3 assets/build-helium-icon-font.py && uv run --with fonttools python3 assets/build-vivaldi-icon-font.py; \
+	else \
+	  echo "  install fonttools (or uv) to rebuild the icon fonts"; exit 1; \
+	fi
+	@git status --short assets/OmarchyHeliumIcon.ttf assets/OmarchyVivaldiIcon.ttf || true
 
 clean:
 	@rm -rf "$${TMPDIR:-/tmp}"/obs-test.*

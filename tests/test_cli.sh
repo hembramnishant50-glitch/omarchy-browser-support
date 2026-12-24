@@ -41,7 +41,7 @@ assert_contains "$OUT" "Super+Space"
 test_case "version prints the tool and Omarchy versions"
 run_cli version
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "omarchy-browsers 2.0.0"
+assert_contains "$OUT" "omarchy-browsers 2.1.0"
 assert_contains "$OUT" "omarchy: 4.6.2-1"
 assert_contains "$OUT" "browsers: helium vivaldi"
 
