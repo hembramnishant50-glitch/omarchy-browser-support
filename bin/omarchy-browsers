@@ -104,13 +104,12 @@ EOF
   for name in "${BROWSER_NAMES[@]}"; do
     printf '  %-10s %s\n' "$name" "$(browser_display "$name")"
   done
-  printf '  %s\n' "${BROWSER_NAMES[*]}"
 
   cat <<EOF
-  Stock browsers (${!STOCK_DESKTOP[*]}) can also be set as the default.
+  Stock browsers (${STOCK_FALLBACK_ORDER[*]}) can also be set as the default.
 
-The menu lives at Super+X › Install › Browser. Every browser is installed from
-the official repositories or the AUR — nothing is built from source here.
+The menu lives at Super+Space › Install › Browser. Every browser is installed
+from the official repositories or the AUR — nothing is built from source here.
 EOF
 }
 

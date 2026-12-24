@@ -22,7 +22,7 @@ time.
 
 | Requirement | Version / note |
 |---|---|
-| [Omarchy](https://omarchy.org) | 4.x (Arch Linux). The tool reports `Omarchy 4.0.6-1` at time of writing. |
+| [Omarchy](https://omarchy.org) | 4.x (Arch Linux). Tested against `Omarchy 4.6.2-1`. |
 | Bash | 4.3 or newer (5.x on current Arch). |
 | Arch Linux packages | `pacman` and, for AUR browsers, the package manager Omarchy uses (it installs `yay` on demand). |
 | Network | needed for first install (Omarchy repos / AUR). |
@@ -74,8 +74,8 @@ rows appear immediately.
 | **Floorp** | `floorp` | `floorp-bin` | AUR | `floorp` | `floorp.desktop` | `~/.floorp`, `~/.config/floorp`, `~/.cache/floorp` |
 
 Omarchy's stock browsers (Chromium, Chrome, Brave, Brave Origin, Edge, Firefox,
-Zen) can also be set as the default through the same default-browser mechanism;
-nothing here replaces them.
+Zen, Ladybird) can also be set as the default through the same default-browser
+mechanism; nothing here replaces them.
 
 ---
 
@@ -126,9 +126,8 @@ omarchy-browsers default vivaldi
 ```
 
 Vivaldi installs **two** packages together — the browser and the ffmpeg codecs —
-because the registry lists them as one install. The Install menu row hides only
-when the *primary* package (`vivaldi`) is present; the codecs finish the setup
-through the row if they are missing.
+because the registry lists them as one install. The Install menu row becomes
+disabled with a `✓` only when the *primary* package (`vivaldi`) is present.
 
 ### Floorp
 
@@ -177,10 +176,10 @@ omarchy-browsers doctor         # full diagnostics
 omarchy-browsers menu status   # managed block + validation
 ```
 
-Then open **Super+X › Setup › Defaults › Browser** (or the browser submenu in
-the Install / Remove sections) and check that:
+Then open **Super+Space › Setup › Defaults › Browser** (or the browser submenu
+in the Install / Remove sections) and check that:
 
-- the Install row is gone for an installed browser;
+- the Install row is dimmed with a ✓ (disabled) for an installed browser;
 - the Remove row is present for it;
 - the Setup › Defaults › Browser row shows the ✓ on your default.
 
@@ -210,8 +209,8 @@ omarchy-browsers remove <name> --purge # uninstall + wipe profile paths
 omarchy-browsers remove all --purge    # full uninstall of the registry
 ```
 
-Removing never leaves you without a default: the tool hands the default role to
-an installed survivor first.
+Removing hands the default role to an installed survivor first (or prints a
+warning if none remain).
 
 ---
 
@@ -219,14 +218,15 @@ an installed survivor first.
 
 ```bash
 cd omarchy-browser-support
-./uninstall.sh                 # remove menu block + the CLI symlink
+./uninstall.sh                 # remove menu block, icon font, and CLI symlink
 ./uninstall.sh --keep-menu     # keep the menu integration, drop the CLI
 ```
 
-Or from anywhere, via the CLI:
+To also remove the browsers and their profiles first, run:
 
 ```bash
 omarchy-browsers remove all --purge
+cd omarchy-browser-support && ./uninstall.sh
 ```
 
 ---
@@ -238,7 +238,7 @@ omarchy-browsers remove all --purge
 | `omarchy-browsers: command not found` | `~/.local/bin` is not on your `PATH`, or you used `--bin-dir`. Add the dir, or relink. |
 | Install fails on an AUR browser | `omarchy pkg aur accessible`, or install the package manually and run `omarchy-browsers menu setup`. |
 | Browser installed but has no desktop entry | log out and back in (reindex), and check `pacman -Fl <package> \| grep .desktop`. |
-| Menu shows nothing after install | `omarchy-browsers menu setup`, then check `Super+X › …` scope. |
+| Menu shows nothing after install | `omarchy-browsers menu setup`, then check `Super+Space › …` scope. |
 | Everything looks wrong | `omarchy-browsers doctor`. |
 
 Full symptom list: [docs/troubleshooting.md](troubleshooting.md).

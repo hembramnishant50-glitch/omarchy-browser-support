@@ -1,20 +1,23 @@
 {
-  // Trimmed copy of Omarchy's stock menu, with the three Browser groups the
-  // managed block attaches to. Kept small on purpose: the suite only needs the
-  // parent ids to exist, not the full menu.
+  // Trimmed copy of Omarchy 4.6.x's stock menu, with the three Browser groups
+  // the managed block attaches to. Kept small on purpose: the suite only needs
+  // the parent ids to exist, not the full menu.
   "root": {"icon": "󰣇", "label": "Go"},
 
-  "install": {"icon": "󰏔", "label": "Install"},
-  "install.browser": {"icon": "", "label": "Browser"},
-  "install.browser.chromium": {"label": "Chromium", "when": "! omarchy-pkg-present chromium", "action": "omarchy-pkg-install chromium"},
-  "install.browser.firefox": {"label": "Firefox", "when": "! omarchy-pkg-present firefox", "action": "omarchy-pkg-install firefox"},
+  "install": {"icon": "󰉉", "label": "Install"},
+  "install.browser": {"icon": "", "label": "Browser"},
+  "install.browser.chromium": {"icon": "", "label": "Chromium", "disabled": "omarchy-pkg-present chromium", "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-install-browser chromium'"},
+  "install.browser.firefox": {"icon": "", "label": "Firefox", "disabled": "omarchy-pkg-present firefox", "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-install-browser firefox'"},
+  "install.browser.ladybird": {"icon": "", "iconFont": "omarchy", "label": "Ladybird", "disabled": "omarchy-pkg-present ladybird-bin", "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-install-browser ladybird'"},
 
-  "remove": {"icon": "󰩹", "label": "Remove"},
-  "remove.browser": {"icon": "", "label": "Browser"},
-  "remove.browser.firefox": {"label": "Firefox", "when": "omarchy-pkg-present firefox", "action": "omarchy-pkg-remove firefox"},
+  "remove": {"icon": "󰭌", "label": "Remove", "aliases": ["uninstall"]},
+  "remove.browser": {"icon": "", "label": "Browser"},
+  "remove.browser.firefox": {"icon": "", "label": "Firefox", "when": "omarchy-pkg-present firefox", "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-remove-browser firefox'"},
+  "remove.browser.ladybird": {"icon": "", "iconFont": "omarchy", "label": "Ladybird", "when": "omarchy-pkg-present ladybird-bin", "action": "omarchy-launch-floating-terminal-with-presentation 'omarchy-remove-browser ladybird'"},
 
-  "setup": {"icon": "󰒓", "label": "Setup"},
-  "setup.default": {"icon": "", "label": "Defaults", "aliases": ["default", "defaults"]},
-  "setup.default.browser": {"icon": "", "label": "Browser"},
-  "setup.default.browser.firefox": {"label": "Firefox", "when": "omarchy-cmd-present firefox", "checked": "[[ \"$(omarchy-cmd-default-browser)\" == \"firefox.desktop\" ]]", "action": "omarchy-default-browser firefox"}
+  "setup": {"icon": "", "label": "Setup", "aliases": ["settings"]},
+  "setup.default": {"icon": "", "label": "Defaults", "aliases": ["default", "defaults"]},
+  "setup.default.browser": {"icon": "", "label": "Browser", "title": "Default Browser"},
+  "setup.default.browser.firefox": {"icon": "", "label": "Firefox", "checked": "[[ \"$(omarchy-default-browser)\" == \"firefox\" ]]", "action": "omarchy-default-browser firefox"},
+  "setup.default.browser.ladybird": {"icon": "", "iconFont": "omarchy", "label": "Ladybird", "checked": "[[ \"$(omarchy-default-browser)\" == \"ladybird\" ]]", "action": "omarchy-default-browser ladybird"}
 }

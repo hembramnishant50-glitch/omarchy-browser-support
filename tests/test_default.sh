@@ -51,6 +51,13 @@ run_cli default firefox
 assert_status 0 "$STATUS"
 assert_eq "firefox.desktop" "$(current)"
 
+test_case "supports ladybird as an Omarchy 4.6 stock browser"
+reset_state
+run_cli default ladybird
+assert_status 0 "$STATUS"
+assert_eq "org.ladybird.Ladybird.desktop" "$(current)"
+assert_contains "$OUT" "Ladybird is now the default browser"
+
 test_case "an uninstalled managed browser cannot become default"
 reset_state
 run_cli default helium
@@ -88,6 +95,9 @@ assert_status 1 "$STATUS"
 
 test_case "--check works for stock browsers"
 run_cli default firefox --check
+assert_status 0 "$STATUS"
+set_default_desktop org.ladybird.Ladybird.desktop
+run_cli default ladybird --check
 assert_status 0 "$STATUS"
 
 test_case "--check without a browser is a usage error"

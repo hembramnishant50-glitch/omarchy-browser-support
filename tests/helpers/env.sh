@@ -75,7 +75,7 @@ pkg)
     ;;
   esac
   ;;
-version) printf '4.0.6-1\n' ;;
+version) printf '4.6.2-1\n' ;;
 esac
 STUB
 

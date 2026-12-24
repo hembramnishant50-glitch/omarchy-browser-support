@@ -48,8 +48,9 @@ cmp -s "$ROOT/assets/OmarchyHeliumIcon.ttf" "$FONT" || fail "setup must rewrite 
 test_case "rows point at this checkout's dispatcher"
 assert_contains "$(cat "$MENU_FILE")" "$ROOT/bin/omarchy-browsers"
 
-test_case "install rows hide once the package is present"
-assert_contains "$(cat "$MENU_FILE")" '"when": "! omarchy-pkg-present helium-browser-bin"'
+test_case "install rows disable once the package is present"
+assert_contains "$(cat "$MENU_FILE")" '"disabled": "omarchy-pkg-present helium-browser-bin"'
+assert_not_contains "$(grep '"install.browser.helium"' "$MENU_FILE")" '"when":'
 
 test_case "remove rows only show when installed"
 assert_contains "$(cat "$MENU_FILE")" '"when": "omarchy-pkg-present helium-browser-bin"'
@@ -62,6 +63,21 @@ test_case "the generated file parses as JSONC"
 run_lib 'validate_menu "$XDG_CONFIG_HOME/omarchy/extensions/omarchy-menu.jsonc"'
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "validated 15 browser rows"
+
+test_case "validate_menu rejects invalid JSONC"
+printf '{ invalid jsonc\n' >"$TEST_TMP/broken-menu.jsonc"
+OUT=$(bash -c 'source "$1/lib/core.sh"; source "$1/lib/menu.sh"; validate_menu "$2"' _ "$ROOT" "$TEST_TMP/broken-menu.jsonc" 2>&1)
+STATUS=$?
+assert_status 1 "$STATUS"
+assert_contains "$OUT" "invalid JSONC"
+
+test_case "validate_menu rejects an install row missing disabled"
+cp "$MENU_FILE" "$TEST_TMP/no-disabled.jsonc"
+sed -i 's/"disabled": "omarchy-pkg-present helium-browser-bin", //' "$TEST_TMP/no-disabled.jsonc"
+OUT=$(bash -c 'source "$1/lib/core.sh"; source "$1/lib/menu.sh"; validate_menu "$2"' _ "$ROOT" "$TEST_TMP/no-disabled.jsonc" 2>&1)
+STATUS=$?
+assert_status 1 "$STATUS"
+assert_contains "$OUT" "missing disabled guard"
 
 test_case "setup is idempotent"
 before=$(md5sum <"$MENU_FILE")

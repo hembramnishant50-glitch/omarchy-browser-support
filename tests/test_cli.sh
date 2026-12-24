@@ -28,14 +28,18 @@ run_cli --help
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "BROWSERS"
 
-test_case "help lists the managed browsers"
-assert_contains "$OUT" "helium librewolf waterfox vivaldi floorp"
+test_case "help lists the managed browsers and stock browsers including ladybird"
+for name in helium librewolf waterfox vivaldi floorp; do
+  assert_contains "$OUT" "  $name" "help should list '$name'"
+done
+assert_contains "$OUT" "ladybird"
+assert_contains "$OUT" "Super+Space"
 
 test_case "version prints the tool and Omarchy versions"
 run_cli version
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "omarchy-browsers 1.0.0"
-assert_contains "$OUT" "omarchy: 4.0.6-1"
+assert_contains "$OUT" "omarchy-browsers 1.1.0"
+assert_contains "$OUT" "omarchy: 4.6.2-1"
 assert_contains "$OUT" "browsers: helium"
 
 test_case "-V and --version map to version"
@@ -125,7 +129,7 @@ fi
 
 test_case "status --json reports schema and default"
 assert_contains "$OUT" '"schema": 1'
-assert_contains "$OUT" '"omarchy_version": "4.0.6-1"'
+assert_contains "$OUT" '"omarchy_version": "4.6.2-1"'
 
 test_case "status --json escapes the desktop path"
 reset_state

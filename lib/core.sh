@@ -17,7 +17,7 @@
 set -euo pipefail
 
 # shellcheck disable=SC2034 # read by bin/omarchy-browsers
-OMARCHY_BROWSERS_VERSION="1.0.0"
+OMARCHY_BROWSERS_VERSION="1.1.0"
 OMARCHY_BROWSERS_ROOT="${OMARCHY_BROWSERS_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
 OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
 REGISTRY_FILE="${OMARCHY_BROWSERS_REGISTRY:-$OMARCHY_BROWSERS_ROOT/lib/browsers.tsv}"
@@ -151,7 +151,8 @@ load_registry() {
     [[ -z ${BROWSER_DISPLAY[$name]+set} ]] ||
       registry_error "line $lineno: duplicate browser '$name'"
 
-    # A purge path must stay inside $HOME: compare after stripping leading ~/ or $HOME/.
+    # A purge path must stay inside $HOME (reject absolute paths and '..';
+    # purge_browser_paths strips any leading ~/ before joining with $HOME).
     for path in $purge; do
       if [[ $path == /* || $path == *..* ]]; then
         registry_error "line $lineno: unsafe purge path '$path'"
@@ -236,6 +237,7 @@ declare -A STOCK_DESKTOP=(
   [edge]=microsoft-edge.desktop
   [firefox]=firefox.desktop
   [zen]=zen.desktop
+  [ladybird]=org.ladybird.Ladybird.desktop
 )
 
 declare -A STOCK_COMMAND=(
@@ -246,6 +248,7 @@ declare -A STOCK_COMMAND=(
   [edge]=microsoft-edge-stable
   [firefox]=firefox
   [zen]=zen-browser
+  [ladybird]=ladybird
 )
 
 declare -A STOCK_DISPLAY=(
@@ -256,6 +259,7 @@ declare -A STOCK_DISPLAY=(
   [edge]=Edge
   [firefox]=Firefox
   [zen]=Zen
+  [ladybird]=Ladybird
 )
 
 declare -A STOCK_GLYPH=(
@@ -266,10 +270,11 @@ declare -A STOCK_GLYPH=(
   [edge]=U+F01E9
   [firefox]=U+F0239
   [zen]=U+F059F
+  [ladybird]=U+E922
 )
 
 # Whatever survives first wins when the current default browser goes away.
-STOCK_FALLBACK_ORDER=(chromium firefox brave-origin brave chrome edge zen)
+STOCK_FALLBACK_ORDER=(chromium firefox brave-origin brave chrome edge zen ladybird)
 
 # ---------------------------------------------------------------------------
 # Package helpers
@@ -392,10 +397,14 @@ current_default_desktop() {
     desktop=$(omarchy-cmd-default-browser 2>/dev/null || true)
   fi
   if [[ -z $desktop || $desktop == omarchy-browser.desktop ]] &&
-    command -v xdg-mime >/dev/null 2>&1; then
-    desktop=$(xdg-mime query default x-scheme-handler/https 2>/dev/null || true)
+    command -v xdg-settings >/dev/null 2>&1; then
+    desktop=$(env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings get default-web-browser 2>/dev/null || true)
   fi
-  # omarchy-browser.desktop is Omarchy's own redirect stubs, not a browser.
+  if [[ -z $desktop || $desktop == omarchy-browser.desktop ]] &&
+    command -v xdg-mime >/dev/null 2>&1; then
+    desktop=$(XDG_CURRENT_DESKTOP= xdg-mime query default x-scheme-handler/https 2>/dev/null || true)
+  fi
+  # omarchy-browser.desktop is Omarchy's own redirect stub, not a browser.
   [[ $desktop == omarchy-browser.desktop ]] && desktop=''
   printf '%s' "$desktop"
 }

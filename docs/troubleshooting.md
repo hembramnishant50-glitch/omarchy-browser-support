@@ -33,12 +33,15 @@ echo "$XDG_CONFIG_HOME"        # if set, the menu lives below it
 ls -l "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/extensions/omarchy-menu.jsonc"
 ```
 
-### Helium shows a box, a blank cell, or a generic globe
+### Helium shows `Ḡ`, a box, a blank cell, or a generic globe
 
 Three different causes, in order of likelihood:
 
 1. **The icon font is not installed.** `menu setup` installs
    `$XDG_DATA_HOME/fonts/OmarchyHeliumIcon.ttf`.
+
+   *(On Omarchy 4.6 with **Adwaita Sans** installed, Qt falls back to
+   `Adwaita Sans` for `U+E00B`, which draws **`Ḡ`** instead of tofu.)*
 
    ```bash
    ls -l "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/OmarchyHeliumIcon.ttf"
@@ -50,7 +53,7 @@ Three different causes, in order of likelihood:
    Restart it once:
 
    ```bash
-   omarchy-restart-shell
+   omarchy restart shell
    ```
 
    This is safe — it restarts the bar and menu, not your session. Logging out
@@ -152,22 +155,23 @@ Browser` without a desktop entry.
   If the id differs from the registry, update column 6 — see
   [adding-a-browser.md](adding-a-browser.md).
 
-### A browser is installed but its Install row is still there
+### A browser is installed but its Install row is still enabled
 
-Menu visibility asks about the **primary** package only. If a companion package
-(codecs, language pack) is missing, the row stays so you can finish the install.
+Menu rows use Omarchy 4.6's `disabled` guard against the **primary** package
+only. Once installed, the row stays visible, dimmed with a `✓`. If it is still
+selectable, check whether the primary package is present:
 
 ```bash
 omarchy-browsers status | grep -i vivaldi
 pacman -Q vivaldi vivaldi-ffmpeg-codecs
 ```
 
-### `remove` refuses to run
+### `remove` warns that no other browser is installed
 
 Removal hands the default-browser role to a survivor first. If nothing else is
-installed and no stock browser is present, there is nothing to hand it to — the
-command stops instead of leaving `http(s)` unowned. Install another browser, or
-set a stock one as default, then remove.
+installed and no stock browser is present, the tool prints a warning and still
+proceeds with removal. Install another browser, or set a stock one as default,
+so `http(s)` links keep working.
 
 ### `--purge` left something behind
 
@@ -225,7 +229,7 @@ piped.
 
 ### Bash version errors
 
-Bash 4.3 or newer is required (associative arrays and `wait -n` behaviour). Arch
+Bash 4.3 or newer is required (associative arrays and `local -n` namerefs). Arch
 ships 5.x; a failure here usually means a script was run with `sh` instead of
 `bash`.
 

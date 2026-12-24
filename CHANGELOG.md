@@ -8,6 +8,38 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [1.1.0] — 2026-12-24
+
+Updated for **Omarchy 4.6.x** (`4.6.2-1`).
+
+### Changed
+
+- **Install rows now use `disabled`.** Matches Omarchy 4.6.x's menu convention:
+  installed browsers stay visible in `Install › Browser` as dimmed rows with a
+  `✓` instead of disappearing via `when: "! omarchy-pkg-present …"`.
+- **Menu shortcut updated to `Super+Space`** across CLI help, installer output,
+  README banners, and docs (`Super+X` is now Universal cut in Omarchy 4.6).
+- **Strict JSONC validation.** `validate_menu()` now uses `MenuModel.js`'s
+  exported `keepMenuRows()` when available (rejecting malformed JSONC instead of
+  silently treating it as empty) and checks that `install`, `remove`, and
+  `default` rows keep their `disabled`, `when`, and `checked` guards.
+- **Test fixtures synced to Omarchy 4.6.2.** `tests/fixtures/omarchy` now
+  mirrors Omarchy 4.6.x's `omarchy-menu.jsonc` and `MenuModel.js` (including
+  `disabled`, `alt`, `important`, `searchTerms`, and `keepMenuRows`).
+- **Docs and help polish.** Replaced `omarchy-restart-shell` references with
+  `omarchy restart shell`, fixed the `remove` warning-vs-refuse description,
+  removed a duplicate browser list line in `usage()`, and made `doctor` reuse
+  `desktop_exec_command()` for quoted `Exec=` paths.
+
+### Added
+
+- **Ladybird stock browser support** (`org.ladybird.Ladybird.desktop`, command
+  `ladybird`, glyph `U+E922`) in `STOCK_*` tables and fallback ordering.
+- **`xdg-settings` fallback** in `current_default_desktop()` between
+  `omarchy-cmd-default-browser` and `xdg-mime`.
+- **New regression tests** for Ladybird, quoted `Exec=` paths in `doctor`,
+  malformed JSONC rejection, and missing `disabled` guards (159 checks total).
+
 ## [1.0.0] — 2026-10-28
 
 The first release of the rewritten tool. The pre-1.0 tree was thirteen
@@ -69,5 +101,6 @@ dispatcher and a single registry.
 
 - The thirteen per-browser scripts, superseded by the dispatcher and registry.
 
-[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/releases/tag/v1.0.0

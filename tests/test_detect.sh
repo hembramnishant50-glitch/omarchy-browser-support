@@ -96,6 +96,8 @@ assert_eq "yes" "$OUT"
 test_case "a stock browser with a missing command still resolves for display"
 run_lib 'printf "%s:%s\n" "$(browser_label zen)" "$(browser_command zen)"'
 assert_eq "Zen:zen-browser" "$OUT"
+run_lib 'printf "%s:%s\n" "$(browser_label ladybird)" "$(browser_command ladybird)"'
+assert_eq "Ladybird:ladybird" "$OUT"
 
 test_case "purge paths expand relative to HOME"
 mkdir -p "$HOME/.config/helium"

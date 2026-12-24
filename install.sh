@@ -110,4 +110,4 @@ say "  omarchy-browsers status      # what is installed, and the default"
 say "  omarchy-browsers doctor      # full environment check"
 say "  omarchy-browsers install helium"
 say
-say "The menu lives at Super+X › Install › Browser."
+say "The menu lives at Super+Space › Install › Browser."

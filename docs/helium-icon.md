@@ -25,8 +25,10 @@ codepoint nothing else uses, and the menu renders it like any other glyph.
 Two consequences worth knowing:
 
 - The codepoint is **U+E00B**, in the Basic Multilingual Plane private-use area.
-  Nerd Fonts do not map anything there, so a missing font shows tofu (an obvious
-  error) rather than the wrong icon (a silent one).
+  Nerd Fonts do not map anything there. *(Note: on Omarchy 4.6 systems with
+  **Adwaita Sans** installed, `Adwaita Sans` maps `U+E00B` to **`Ḡ`**, so a
+  missing or uncached `OmarchyHeliumIcon` renders as `Ḡ` instead of tofu — an
+  unmistakable cue to run `omarchy restart shell`.)*
 - Because it is a font, it must be installed and cached before Qt can draw it —
   see [the restart](#the-restart) below.
 
@@ -97,7 +99,7 @@ running when `menu setup` installed the font **cannot** see the new family, no
 matter how many times the menu reopens.
 
 ```bash
-omarchy-restart-shell
+omarchy restart shell
 ```
 
 This restarts the Omarchy shell (bar and menu), not your session; logging out and
@@ -107,6 +109,10 @@ OmarchyHeliumIcon` once the file is on disk.
 
 The menu *rows* do not need the restart — they appear immediately. Only the
 starburst waits for the font cache.
+
+*(Note: Omarchy 4.6's `Menu.qml` also optically centers glyph ink using
+`tightBoundingRect`; keeping `lsb=0` and `advance = ink_width` ensures clean
+centering across both 4.0 and 4.6+.)*
 
 ---
 

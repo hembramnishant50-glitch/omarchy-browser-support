@@ -13,7 +13,7 @@ git clone https://github.com/hembramnishant50-glitch/omarchy-browser-support.git
 cd omarchy-browser-support
 
 ./install.sh --no-menu     # link the CLI, leave your menu alone
-tests/run.sh               # 9 suites, 155 checks, ~15 s
+tests/run.sh               # 9 suites, 159 checks, ~15 s
 ```
 
 You do **not** need Omarchy installed to run the tests. You do need Bash 4.3+.
@@ -143,7 +143,7 @@ A pull request should include:
 
 - **What changed and why** — a paragraph is enough.
 - **How you tested it** — the suites you ran, plus a manual check if the menu is
-  involved. A screenshot of `Super+X › Install › Browser` is the most useful
+  involved. A screenshot of `Super+Space › Install › Browser` is the most useful
   evidence for menu changes.
 - **The environment** — `omarchy-browsers version` output for anything that
   depends on Omarchy's tree.
@@ -159,8 +159,8 @@ Menu changes deserve a real check, not just green tests:
 ```bash
 omarchy-browsers menu setup
 omarchy-browsers menu status
-# open Super+X › Install › Browser and look at it
-omarchy-restart-shell     # if you touched the icon font
+# open Super+Space › Install › Browser and look at it
+omarchy restart shell     # if you touched the icon font
 ```
 
 If you add an icon font, verify the glyph in the menu itself — a font preview
@@ -181,7 +181,7 @@ omarchy-browsers menu status
 
 For menu problems, include the block between the two marker comments from
 `~/.config/omarchy/extensions/omarchy-menu.jsonc`, and say whether
-`omarchy-restart-shell` changes anything.
+`omarchy restart shell` changes anything.
 
 ---
 

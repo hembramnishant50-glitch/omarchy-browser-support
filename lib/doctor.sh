@@ -139,7 +139,7 @@ doctor_check_default() {
     if [[ -r $dir/applications/$current ]]; then
       found=1
       local exec_cmd
-      exec_cmd=$(sed -n 's/^Exec=//p' "$dir/applications/$current" | head -n1 | awk '{print $1}')
+      exec_cmd=$(desktop_exec_command "$dir/applications/$current" || true)
       if [[ -n $exec_cmd ]] && cmd_present "$exec_cmd"; then
         doctor_ok "default browser: $current (Exec: $exec_cmd)"
       else

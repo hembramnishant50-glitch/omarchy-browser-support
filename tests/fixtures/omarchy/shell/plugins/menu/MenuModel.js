@@ -1,9 +1,9 @@
 // Minimal stand-in for Omarchy's shell/plugins/menu/MenuModel.js.
 //
 // The test suite must not depend on a real Omarchy installation (CI runs on
-// plain Ubuntu), so this fixture reproduces exactly the two functions
-// lib/menu.sh validates against: parseMenuJsonc() and mergeMenuSources().
-// The implementation is copied from Omarchy 4.0.x, trimmed to those functions.
+// plain Ubuntu), so this fixture reproduces the functions lib/menu.sh
+// validates against: parseMenuJsonc(), keepMenuRows(), and mergeMenuSources().
+// The implementation mirrors Omarchy 4.6.x, trimmed to those functions.
 
 function stripJsonc(raw) {
   return String(raw || "")
@@ -40,12 +40,20 @@ function normalizeItem(id, raw) {
     action: value.action || "",
     provider: value.provider || "",
     aliases: aliases,
+    searchTerms: normalizeAliases(value.searchTerms),
     when: value.when || "",
-    checked: value.checked || ""
+    checked: value.checked || "",
+    disabled: value.disabled || "",
+    alt: value.alt || "",
+    important: value.important === true
   }
 }
 
 function parseMenuJsonc(raw) {
+  return readMenuJsonc(raw) || []
+}
+
+function readMenuJsonc(raw) {
   var stripped = stripJsonc(raw)
   if (!stripped.trim()) return []
 
@@ -53,9 +61,9 @@ function parseMenuJsonc(raw) {
   try {
     parsed = JSON.parse(stripped)
   } catch (e) {
-    return []
+    return null
   }
-  if (typeof parsed !== "object" || parsed === null) return []
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return null
 
   var source = (parsed.items && typeof parsed.items === "object" && !Array.isArray(parsed.items))
     ? parsed.items
@@ -69,7 +77,13 @@ function parseMenuJsonc(raw) {
   return out
 }
 
-function mergeMenuSources(defaultItems, userItems) {
+function keepMenuRows(previous, raw, required) {
+  var items = readMenuJsonc(raw)
+  if (!items || (required && items.length === 0)) return previous
+  return items
+}
+
+function mergeMenuSources(defaultItems, userItems, rootLabel) {
   var nextItems = ({})
   var nextOrder = []
   var sources = [defaultItems || [], userItems || []]
@@ -90,7 +104,7 @@ function mergeMenuSources(defaultItems, userItems) {
   }
 
   if (!nextItems.root) {
-    nextItems.root = { id: "root", parent: "", kind: "menu", icon: "", iconFont: "", label: "Go", title: "", target: "", description: "", aliases: [], when: "", checked: "", action: "", provider: "" }
+    nextItems.root = { id: "root", parent: "", kind: "menu", icon: "", iconFont: "", label: (typeof rootLabel === "string" && rootLabel) ? rootLabel : "Go", title: "", target: "", description: "", aliases: [], searchTerms: [], when: "", checked: "", disabled: "", action: "", provider: "", alt: "", important: false }
     nextOrder.unshift("root")
   }
   for (var k3 = 0; k3 < nextOrder.length; k3++) nextItems[nextOrder[k3]].order = k3
@@ -101,10 +115,13 @@ function mergeMenuSources(defaultItems, userItems) {
   }
 }
 
-module.exports = {
-  stripJsonc: stripJsonc,
-  normalizeAliases: normalizeAliases,
-  normalizeItem: normalizeItem,
-  parseMenuJsonc: parseMenuJsonc,
-  mergeMenuSources: mergeMenuSources
+if (typeof module !== "undefined") {
+  module.exports = {
+    stripJsonc: stripJsonc,
+    normalizeAliases: normalizeAliases,
+    normalizeItem: normalizeItem,
+    parseMenuJsonc: parseMenuJsonc,
+    keepMenuRows: keepMenuRows,
+    mergeMenuSources: mergeMenuSources
+  }
 }

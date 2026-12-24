@@ -46,14 +46,14 @@
 
   <!-- chips -->
   <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#AEBBDD">
-    <rect x="254" y="222" width="236" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
-    <text x="272" y="242">Super+X › Install › Browser</text>
+    <rect x="254" y="222" width="268" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <text x="272" y="242">Super+Space › Install › Browser</text>
 
-    <rect x="504" y="222" width="152" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
-    <text x="522" y="242">Omarchy 4 · Arch</text>
+    <rect x="536" y="222" width="152" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <text x="554" y="242">Omarchy 4 · Arch</text>
 
-    <rect x="670" y="222" width="118" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
-    <text x="688" y="242">AUR aware</text>
+    <rect x="702" y="222" width="118" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <text x="720" y="242">AUR aware</text>
   </g>
 
   <!-- accent bar -->

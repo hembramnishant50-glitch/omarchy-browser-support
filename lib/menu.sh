@@ -5,7 +5,7 @@
 # Omarchy merges ~/.config/omarchy/extensions/omarchy-menu.jsonc over its own
 # menu definition. This file owns a single marked block inside that file:
 #
-#   Install › Browser          one row per browser, hidden once installed
+#   Install › Browser          one row per browser, dimmed with ✓ once installed
 #   Remove  › Browser          one row per browser, hidden once removed
 #   Setup › Defaults › Browser one row per browser, with a ✓ on the current one
 #
@@ -156,14 +156,14 @@ menu_block() {
     icon_font=$(browser_icon_font "$name")
 
     if [[ -n $icon_font ]]; then
-      printf '  "install.browser.%s": {"icon": "%s", "iconFont": "%s", "label": "%s", "when": "! omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s install %s"},\n' \
+      printf '  "install.browser.%s": {"icon": "%s", "iconFont": "%s", "label": "%s", "disabled": "omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s install %s"},\n' \
         "$name" "$(json_escape "$glyph")" "$(json_escape "$icon_font")" "$(json_escape "$display")" "$primary" "$action_cmd" "$name"
       printf '  "remove.browser.%s": {"icon": "%s", "iconFont": "%s", "label": "%s", "when": "omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s remove %s"},\n' \
         "$name" "$(json_escape "$glyph")" "$(json_escape "$icon_font")" "$(json_escape "$display")" "$primary" "$action_cmd" "$name"
       printf '  "setup.default.browser.%s": {"icon": "%s", "iconFont": "%s", "label": "%s", "when": "omarchy-cmd-present %s", "checked": "%s default %s --check", "action": "%s default %s"},\n' \
         "$name" "$(json_escape "$glyph")" "$(json_escape "$icon_font")" "$(json_escape "$display")" "$cmd" "$action_cmd" "$name" "$action_cmd" "$name"
     else
-      printf '  "install.browser.%s": {"icon": "%s", "label": "%s", "when": "! omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s install %s"},\n' \
+      printf '  "install.browser.%s": {"icon": "%s", "label": "%s", "disabled": "omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s install %s"},\n' \
         "$name" "$(json_escape "$glyph")" "$(json_escape "$display")" "$primary" "$action_cmd" "$name"
       printf '  "remove.browser.%s": {"icon": "%s", "label": "%s", "when": "omarchy-pkg-present %s", "action": "omarchy-launch-floating-terminal-with-presentation %s remove %s"},\n' \
         "$name" "$(json_escape "$glyph")" "$(json_escape "$display")" "$primary" "$action_cmd" "$name"
@@ -222,10 +222,13 @@ validate_menu() {
     return 0
   fi
 
-  local expected='' expected_font=''
+  local expected='' expected_font='' expected_install='' expected_remove='' expected_default=''
   local name family
   for name in "${BROWSER_NAMES[@]}"; do
     expected+="${expected:+,}\"install.browser.$name\",\"remove.browser.$name\",\"setup.default.browser.$name\""
+    expected_install+="${expected_install:+,}\"install.browser.$name\""
+    expected_remove+="${expected_remove:+,}\"remove.browser.$name\""
+    expected_default+="${expected_default:+,}\"setup.default.browser.$name\""
     family=$(browser_icon_font "$name")
     if [[ -n $family ]]; then
       expected_font+="${expected_font:+,}\"install.browser.$name\",\"remove.browser.$name\",\"setup.default.browser.$name\""
@@ -237,10 +240,24 @@ validate_menu() {
     DEFAULT_MENU_FILE="$DEFAULT_MENU_FILE" \
     EXPECTED_IDS="[$expected]" \
     EXPECTED_FONT_IDS="[$expected_font]" \
+    EXPECTED_INSTALL_IDS="[$expected_install]" \
+    EXPECTED_REMOVE_IDS="[$expected_remove]" \
+    EXPECTED_DEFAULT_IDS="[$expected_default]" \
     node -e '
       const fs = require("fs");
       const model = require(process.env.MENU_MODEL);
-      const read = (p) => fs.existsSync(p) ? model.parseMenuJsonc(fs.readFileSync(p, "utf8")) : [];
+      const read = (p) => {
+        if (!fs.existsSync(p)) return [];
+        const raw = fs.readFileSync(p, "utf8");
+        const parsed = typeof model.keepMenuRows === "function"
+          ? model.keepMenuRows(null, raw, false)
+          : model.parseMenuJsonc(raw);
+        if (parsed === null) {
+          console.error("menu validation failed — invalid JSONC: " + p);
+          process.exit(1);
+        }
+        return parsed;
+      };
       const user = read(process.env.MENU_FILE);
       const base = read(process.env.DEFAULT_MENU_FILE);
       const merged = model.mergeMenuSources(base, user);
@@ -259,6 +276,24 @@ validate_menu() {
         .filter((id) => !merged.items[id].iconFont);
       if (fontless.length) {
         console.error("menu validation failed — rows lost their iconFont: " + fontless.join(", "));
+        process.exit(1);
+      }
+      const noDisabled = JSON.parse(process.env.EXPECTED_INSTALL_IDS)
+        .filter((id) => !merged.items[id].disabled);
+      if (noDisabled.length) {
+        console.error("menu validation failed — install rows missing disabled guard: " + noDisabled.join(", "));
+        process.exit(1);
+      }
+      const noWhen = JSON.parse(process.env.EXPECTED_REMOVE_IDS)
+        .filter((id) => !merged.items[id].when);
+      if (noWhen.length) {
+        console.error("menu validation failed — remove rows missing when guard: " + noWhen.join(", "));
+        process.exit(1);
+      }
+      const noChecked = JSON.parse(process.env.EXPECTED_DEFAULT_IDS)
+        .filter((id) => !merged.items[id].checked);
+      if (noChecked.length) {
+        console.error("menu validation failed — default rows missing checked guard: " + noChecked.join(", "));
         process.exit(1);
       }
       process.stdout.write("validated " + expected.length + " browser rows\n");
@@ -347,7 +382,7 @@ menu_setup() {
 
   echo
   ok "$(( ${#BROWSER_NAMES[@]} * 3 )) menu rows ready — ${#BROWSER_NAMES[@]} browsers × install / remove / default"
-  echo "Open the menu with Super+X — it rereads this file, so the rows show up immediately."
+  echo "Open the menu with Super+Space — it rereads this file, so the rows show up immediately."
 }
 
 menu_teardown() {

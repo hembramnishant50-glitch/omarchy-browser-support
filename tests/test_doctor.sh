@@ -88,6 +88,14 @@ set_default_desktop helium.desktop
 run_cli doctor
 assert_contains "$OUT" "default browser: helium.desktop (Exec: helium-browser)"
 
+test_case "a quoted absolute Exec path resolves in doctor"
+reset_state
+fake_desktop helium.desktop '"/opt/helium-browser-bin/helium-browser"'
+fake_command helium-browser
+set_default_desktop helium.desktop
+run_cli doctor
+assert_contains "$OUT" "default browser: helium.desktop (Exec: helium-browser)"
+
 test_case "an installed browser without a desktop entry fails"
 reset_state
 fake_package helium-browser-bin

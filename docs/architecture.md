@@ -130,9 +130,11 @@ declared ids first and then matching each candidate's `Exec=` against the
 browser's command. This is why `status` shows the real owner even when a user
 picked a stock browser.
 
-`remove` refuses to leave the system without a default: `pick_fallback_default`
-chooses an installed, runnable survivor (the stock browsers are candidates too)
-and hands the role over before the package disappears.
+`remove` avoids leaving the system without a default when possible:
+`pick_fallback_default` chooses an installed, runnable survivor (the stock
+browsers, including Ladybird, are candidates too) and hands the role over
+before the package disappears; if no survivor exists, it prints a warning and
+proceeds.
 
 ---
 
@@ -159,8 +161,10 @@ definition. `lib/menu.sh` owns exactly one marked block in that file:
 5. **Insert** it before the final `}`, adding the trailing comma the previous
    key needs.
 6. **Validate** the merged result with Omarchy's own `MenuModel.js` through
-   `node`: every expected row must exist, keep its `icon`, and keep its
-   `iconFont` when the registry declares one.
+   `node` (using `keepMenuRows` so malformed JSONC fails loudly instead of
+   reading as empty): every expected row must exist, keep its `icon`, keep its
+   `iconFont` when the registry declares one, and keep its `disabled` / `when`
+   / `checked` guard.
 7. **Write atomically** — `mktemp` in the same directory, `mv` over the target,
    skipped entirely when the content is byte-identical.
 
@@ -178,11 +182,11 @@ and the validation result.
 
 For each browser, three rows are generated:
 
-| Row id | Route | Visibility |
+| Row id | Route | State |
 |---|---|---|
-| `install.browser.<name>` | `Install › Browser` | `! omarchy-pkg-present <primary>` |
-| `remove.browser.<name>` | `Remove › Browser` | `omarchy-pkg-present <primary>` |
-| `setup.default.browser.<name>` | `Setup › Defaults › Browser` | `omarchy-cmd-present <command>` |
+| `install.browser.<name>` | `Install › Browser` | `disabled`: `omarchy-pkg-present <primary>` (stays listed, dimmed with ✓) |
+| `remove.browser.<name>` | `Remove › Browser` | `when`: `omarchy-pkg-present <primary>` (hidden when removed) |
+| `setup.default.browser.<name>` | `Setup › Defaults › Browser` | `when`: `omarchy-cmd-present <command>` |
 
 The default row carries `checked: "<cli> default <name> --check"`, so Omarchy
 draws the ✓ on the current browser. Actions are wrapped in
@@ -208,7 +212,8 @@ These are enforced by code and by tests; a change that breaks one is a bug.
 6. Purge paths are relative to `$HOME`, contain no `..`, and are removed only
    with `--purge`.
 7. `uninstall.sh` deletes the link only when it resolves to this checkout.
-8. Removing a browser never leaves the system with no default browser.
+8. Removing a browser hands the default role to a survivor when one exists (or
+   warns if none remain).
 9. Every glyph the registry declares has a source: Nerd Font, or a font file in
    `assets/` that `menu setup` installs.
 
