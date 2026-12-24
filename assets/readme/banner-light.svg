@@ -1,56 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="omarchy-browser-support — Helium first">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="omarchy-browser-support — Helium &amp; Vivaldi, managed in one command.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FBFBFF"/>
-      <stop offset="1" stop-color="#EDF1FF"/>
+      <stop stop-color="#F8F9FF"/>
+      <stop offset="0.55" stop-color="#EFF2FF"/>
+      <stop offset="1" stop-color="#FFF1F2"/>
     </linearGradient>
-    <linearGradient id="tile" x1="64" y1="84" x2="216" y2="236" gradientUnits="userSpaceOnUse">
+    <linearGradient id="heliumTile" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
       <stop stop-color="#5B74FF"/>
       <stop offset="1" stop-color="#2C40B8"/>
     </linearGradient>
-    <linearGradient id="rule" x1="254" y1="0" x2="980" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3450D1" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#3450D1" stop-opacity="0"/>
+    <linearGradient id="vivaldiTile" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4D4D"/>
+      <stop offset="1" stop-color="#C81E2B"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1010 30) rotate(90) scale(330)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3450D1" stop-opacity="0.16"/>
+    <linearGradient id="accentRule" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3450D1"/>
+      <stop offset="0.52" stop-color="#9333EA" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#EF3939" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="shortRule" x1="322" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3450D1"/>
+      <stop offset="1" stop-color="#EF3939" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientTransform="translate(180 120) rotate(20) scale(340 240)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3450D1" stop-opacity="0.12"/>
       <stop offset="1" stop-color="#3450D1" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glowRed" cx="0" cy="0" r="1" gradientTransform="translate(1080 160) rotate(160) scale(380 260)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF3939" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#EF3939" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.4" fill="#0B1020" fill-opacity="0.07"/>
+      <circle cx="2" cy="2" r="1.25" fill="#0B1020" fill-opacity="0.06"/>
     </pattern>
   </defs>
 
+  <!-- Base -->
   <rect width="1200" height="320" rx="26" fill="url(#bg)"/>
   <rect width="1200" height="320" rx="26" fill="url(#dots)"/>
-  <rect width="1200" height="320" rx="26" fill="url(#glow)"/>
+  <rect width="1200" height="320" rx="26" fill="url(#glowBlue)"/>
+  <rect width="1200" height="320" rx="26" fill="url(#glowRed)"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentRule)"/>
 
-  <g transform="translate(1052 162) rotate(-12) scale(1.15) translate(-128 -128)" opacity="0.07">
-    <path d="M145.966 207.813L128 221L110.034 207.813L118.198 144.891L67.4689 183.379L47 174.5L49.4993 152.438L108.391 128L49.4993 103.562L47 81.5L67.4689 72.6214L118.198 111.109L110.034 48.1871L128 35L145.966 48.1871L137.802 111.109L188.531 72.6214L209 81.5L206.501 103.562L147.609 128L206.501 152.438L209 174.5L188.531 183.379L137.802 144.891L145.966 207.813Z" fill="#1B2A6B"/>
+  <!-- Subtle right-side watermarks -->
+  <g transform="translate(1035 128) rotate(-14) scale(0.72) translate(-128 -128)" opacity="0.065">
+    <path d="M145.966 207.813L128 221L110.034 207.813L118.198 144.891L67.4689 183.379L47 174.5L49.4993 152.438L108.391 128L49.4993 103.562L47 81.5L67.4689 72.6214L118.198 111.109L110.034 48.1871L128 35L145.966 48.1871L137.802 111.109L188.531 72.6214L209 81.5L206.501 103.562L147.609 128L206.501 152.438L209 174.5L188.531 183.379L137.802 144.891L145.966 207.813Z" fill="#2C40B8"/>
+  </g>
+  <g transform="translate(1098 205) rotate(12) scale(6.4) translate(-12 -12)" opacity="0.07">
+    <path fill-rule="evenodd" d="M11.832 3a9 9 0 0 1 6.49 2.648 9 9 0 0 1 0 12.704A9 9 0 1 1 11.832 3ZM7.568 7.496a1.433 1.433 0 0 0-.142.004A1.5 1.5 0 0 0 6.21 9.75l1.701 3c.93 1.582 1.839 3.202 2.791 4.822a1.417 1.417 0 0 0 1.41.75 1.5 1.5 0 0 0 1.223-.81l4.447-7.762A1.56 1.56 0 0 0 18 8.768a1.5 1.5 0 1 0-2.828.914 2.513 2.513 0 0 1 .256 1.119v.246a2.393 2.393 0 0 1-2.52 2.13 2.348 2.348 0 0 1-1.965-1.214c-.307-.51-.6-1.035-.9-1.553-.42-.72-.826-1.41-1.246-2.16a1.433 1.433 0 0 0-1.229-.754Z" fill="#C81E2B"/>
   </g>
 
-  <g transform="translate(64 84)">
-    <rect width="152" height="152" rx="40" fill="url(#tile)"/>
-    <rect x="0.75" y="0.75" width="150.5" height="150.5" rx="39.25" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
-    <g transform="scale(0.59375)">
+  <!-- Dual icon tiles: Helium + Vivaldi -->
+  <g transform="translate(64 80)">
+    <rect width="118" height="118" rx="31" fill="url(#heliumTile)"/>
+    <rect x="0.75" y="0.75" width="116.5" height="116.5" rx="30.25" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+    <g transform="scale(0.4609)">
       <path d="M145.966 207.813L128 221L110.034 207.813L118.198 144.891L67.4689 183.379L47 174.5L49.4993 152.438L108.391 128L49.4993 103.562L47 81.5L67.4689 72.6214L118.198 111.109L110.034 48.1871L128 35L145.966 48.1871L137.802 111.109L188.531 72.6214L209 81.5L206.501 103.562L147.609 128L206.501 152.438L209 174.5L188.531 183.379L137.802 144.891L145.966 207.813Z" fill="#FBFCFF"/>
     </g>
   </g>
 
-  <text x="252" y="150" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="41" font-weight="800" fill="#0B1020" letter-spacing="-1.4">omarchy-browser-support</text>
-  <text x="254" y="188" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#505C7D" letter-spacing="0.1">Helium &amp; Vivaldi, managed in one command.</text>
-  <rect x="254" y="202" width="210" height="2" rx="1" fill="url(#rule)"/>
-
-  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#3B4767">
-    <rect x="254" y="222" width="268" height="32" rx="16" fill="#0B1020" fill-opacity="0.045" stroke="#0B1020" stroke-opacity="0.1"/>
-    <text x="272" y="242">Super+Space › Install › Browser</text>
-
-    <rect x="536" y="222" width="152" height="32" rx="16" fill="#0B1020" fill-opacity="0.045" stroke="#0B1020" stroke-opacity="0.1"/>
-    <text x="554" y="242">Omarchy 4 · Arch</text>
-
-    <rect x="702" y="222" width="166" height="32" rx="16" fill="#0B1020" fill-opacity="0.045" stroke="#0B1020" stroke-opacity="0.1"/>
-    <text x="720" y="242">Helium · Vivaldi</text>
+  <g transform="translate(158 124)">
+    <rect width="118" height="118" rx="31" fill="url(#vivaldiTile)"/>
+    <rect x="-3" y="-3" width="124" height="124" rx="34" stroke="#F4F5FE" stroke-width="6"/>
+    <rect x="0.75" y="0.75" width="116.5" height="116.5" rx="30.25" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+    <g transform="scale(4.9167)">
+      <path fill-rule="evenodd" d="M11.832 3a9 9 0 0 1 6.49 2.648 9 9 0 0 1 0 12.704A9 9 0 1 1 11.832 3ZM7.568 7.496a1.433 1.433 0 0 0-.142.004A1.5 1.5 0 0 0 6.21 9.75l1.701 3c.93 1.582 1.839 3.202 2.791 4.822a1.417 1.417 0 0 0 1.41.75 1.5 1.5 0 0 0 1.223-.81l4.447-7.762A1.56 1.56 0 0 0 18 8.768a1.5 1.5 0 1 0-2.828.914 2.513 2.513 0 0 1 .256 1.119v.246a2.393 2.393 0 0 1-2.52 2.13 2.348 2.348 0 0 1-1.965-1.214c-.307-.51-.6-1.035-.9-1.553-.42-.72-.826-1.41-1.246-2.16a1.433 1.433 0 0 0-1.229-.754Z" fill="#FBFCFF"/>
+    </g>
   </g>
 
-  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#rule)"/>
+  <!-- Wordmark & tagline -->
+  <text x="322" y="140" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#0B1020" letter-spacing="-1.4">omarchy-browser-support</text>
+  <text x="322" y="180" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#465273" letter-spacing="0.05">Helium &amp; Vivaldi, managed in one command.</text>
+  <rect x="322" y="196" width="298" height="2.5" rx="1.25" fill="url(#shortRule)"/>
+
+  <!-- Chips -->
+  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#2E3A59">
+    <rect x="322" y="218" width="268" height="32" rx="16" fill="#0B1020" fill-opacity="0.05" stroke="#0B1020" stroke-opacity="0.12"/>
+    <text x="456" y="238.5" text-anchor="middle">Super+Space › Install › Browser</text>
+
+    <rect x="604" y="218" width="160" height="32" rx="16" fill="#0B1020" fill-opacity="0.05" stroke="#0B1020" stroke-opacity="0.12"/>
+    <text x="684" y="238.5" text-anchor="middle">Omarchy 4.6 · Arch</text>
+
+    <rect x="778" y="218" width="176" height="32" rx="16" fill="#0B1020" fill-opacity="0.05" stroke="#0B1020" stroke-opacity="0.12"/>
+    <text x="866" y="238.5" text-anchor="middle">2 custom font icons</text>
+  </g>
 </svg>

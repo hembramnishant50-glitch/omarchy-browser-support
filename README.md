@@ -128,7 +128,7 @@ Full walkthrough: [docs/installation.md](docs/installation.md).
 ## Font icons
 
 <p align="center">
-  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+E100 in OmarchyVivaldiIcon, and stock Ladybird U+E922 in omarchy font" width="100%">
+  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon and Vivaldi U+E100 in OmarchyVivaldiIcon" width="100%">
 </p>
 
 Omarchy renders each menu row's `icon` field as **text** in the row font, not
@@ -140,7 +140,6 @@ generic glyphs.
 |---|---|---|---|---|
 | **Helium** | `U+E00B` | `OmarchyHeliumIcon` | [OmarchyHeliumIcon.ttf](assets/OmarchyHeliumIcon.ttf) (1.1 KB) | `U+F02A0` |
 | **Vivaldi** | `U+E100` | `OmarchyVivaldiIcon` | [OmarchyVivaldiIcon.ttf](assets/OmarchyVivaldiIcon.ttf) (1.2 KB) | `U+F02AF` |
-| **Ladybird** *(stock)* | `U+E922` | `omarchy` | shipped by Omarchy 4.6 | `U+E922` |
 
 > [!IMPORTANT]
 > **Restart the Omarchy shell once** after running `install.sh` or `menu setup`:
