@@ -43,7 +43,7 @@ Omarchy's `Super+Space` menu.
 <div align="center">
   <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy 4.6.2 Browser menu showing Ladybird, Helium dimmed with checkmark and starburst, and Vivaldi selected" width="380">
   <br>
-  <sub><b>Real capture (Omarchy 4.6.2)</b> — <code>Super+Space › Install › Browser</code> with Helium's starburst dimmed + <code>✓</code> (<code>disabled</code>), stock Ladybird, and Vivaldi. *(Captured right before Vivaldi's custom <code>OmarchyVivaldiIcon</code> glyph was added in v2.1.0.)*</sub>
+  <sub><b>Real capture (Omarchy 4.6.2)</b> — <code>Super+Space › Install › Browser</code> with Helium's starburst dimmed + <code>✓</code> (<code>disabled</code>), stock Ladybird, and Vivaldi. <i>(Captured right before Vivaldi's custom <code>OmarchyVivaldiIcon</code> glyph was added in v2.1.0.)</i></sub>
 </div>
 
 <br>
@@ -56,23 +56,26 @@ Omarchy's `Super+Space` menu.
 
 ---
 
-## Helium, first-class
+## Helium &amp; Vivaldi, first-class
 
 <div align="center">
   <img src="assets/helium-app-icon.svg" alt="Helium" width="84" height="84">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/vivaldi-app-icon.svg" alt="Vivaldi" width="84" height="84">
 </div>
 
-[Helium](https://helium.computer) is a Chromium-based browser built around
-privacy and a deliberately quiet interface. Omarchy ships `helium-browser-bin`
-in its repository, but its built-in menu only covers stock browsers — so Helium
-never got a row.
+<br>
 
-This project puts Helium first: its menu rows render the **real starburst** from
-the official app icon via a tiny bundled TrueType font (`OmarchyHeliumIcon`),
-alongside **Vivaldi** (installed with its ffmpeg codecs in one step).
+- **[Helium](https://helium.computer)** — a Chromium-based browser built around
+  privacy and a deliberately quiet interface. Omarchy ships `helium-browser-bin`
+  in its repository, and this project gives it a real starburst menu icon via
+  the bundled `OmarchyHeliumIcon` font (`U+E00B`).
+- **[Vivaldi](https://vivaldi.com)** — a power-user browser installed together
+  with `vivaldi-ffmpeg-codecs` in one step, rendered with its real circular-V
+  emblem via the bundled `OmarchyVivaldiIcon` font (`U+E100`).
 
 ```bash
-omarchy-browsers install helium
+omarchy-browsers install helium vivaldi
 omarchy-browsers default helium
 ```
 
