@@ -16,7 +16,7 @@ assignees: ""
 
 ## Why this one
 
-<!-- What does it do that Helium, LibreWolf, Waterfox, Vivaldi or Floorp do not? -->
+<!-- What does it do that Helium or Vivaldi do not? -->
 
 ## Profile paths
 

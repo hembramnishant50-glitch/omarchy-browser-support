@@ -46,9 +46,9 @@ assert_eq "helium-browser-custom.desktop" "$OUT" "must skip unrelated entries"
 
 test_case "handles a quoted absolute Exec path"
 reset_state
-fake_desktop waterfox.desktop '"/opt/waterfox/waterfox" %u'
-run_lib 'desktop_exec_command "'"$XDG_DATA_HOME"'/applications/waterfox.desktop"'
-assert_eq "waterfox" "$OUT"
+fake_desktop vivaldi-stable.desktop '"/opt/vivaldi/vivaldi" %u'
+run_lib 'desktop_exec_command "'"$XDG_DATA_HOME"'/applications/vivaldi-stable.desktop"'
+assert_eq "vivaldi" "$OUT"
 
 # ---------------------------------------------------------------------------
 echo "detect: XDG search path"
@@ -56,10 +56,10 @@ echo "detect: XDG search path"
 
 test_case "searches XDG_DATA_DIRS as well as XDG_DATA_HOME"
 reset_state
-fake_desktop floorp.desktop floorp "$XDG_DATA_DIRS"
-run_lib 'detect_desktop floorp'
+fake_desktop vivaldi-stable.desktop vivaldi "$XDG_DATA_DIRS"
+run_lib 'detect_desktop vivaldi'
 assert_status 0 "$STATUS"
-assert_eq "floorp.desktop" "$OUT"
+assert_eq "vivaldi-stable.desktop" "$OUT"
 
 test_case "desktop_data_dirs yields every configured directory"
 run_lib 'desktop_data_dirs | tr "\n" " "'

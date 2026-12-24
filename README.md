@@ -3,18 +3,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.svg">
-  <img src="assets/readme/banner-dark.svg" alt="omarchy-browser-support — Helium first. Five browsers, one command." width="100%">
+  <img src="assets/readme/banner-dark.svg" alt="omarchy-browser-support — Helium &amp; Vivaldi, managed in one command." width="100%">
 </picture>
 
 <br>
 
-**Helium first. Five browsers, one command — updated for Omarchy 4.6.**
+**Helium &amp; Vivaldi, managed in one command — built for Omarchy 4.6.**
 
-Bring [Helium](https://helium.computer), LibreWolf, Waterfox, Vivaldi and Floorp to
+Bring [Helium](https://helium.computer) and [Vivaldi](https://vivaldi.com) to
 [Omarchy](https://omarchy.org) — installed, removed and switched straight from
 Omarchy's `Super+Space` menu.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-5B74FF?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-5B74FF?style=flat-square)](CHANGELOG.md)
 [![Omarchy 4.6+](https://img.shields.io/badge/Omarchy-4.6%2B-1f6feb?style=flat-square)](https://omarchy.org)
 [![Arch Linux](https://img.shields.io/badge/Arch-Linux-1793d1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea043?style=flat-square)](LICENSE)
@@ -41,18 +41,18 @@ Omarchy's `Super+Space` menu.
 ## Preview
 
 <p align="center">
-  <img src="assets/readme/preview-4.6.svg" alt="Omarchy 4.6.2 menu and CLI preview showing Install › Browser with Helium starburst, dimmed LibreWolf checkmark, status and doctor output" width="100%">
+  <img src="assets/readme/preview-4.6.svg" alt="Omarchy 4.6.2 menu and CLI preview showing Install › Browser with Helium starburst, Vivaldi, status and doctor output" width="100%">
   <br>
-  <sub><b>Omarchy 4.6.2 overview</b> — illustrated <code>Super+Space › Install › Browser</code> menu (with <code>disabled</code> + <code>✓</code> rows) alongside real v1.1.0 CLI output.</sub>
+  <sub><b>Omarchy 4.6.2 overview</b> — illustrated <code>Super+Space › Install › Browser</code> menu (with <code>disabled</code> + <code>✓</code> rows) alongside v2.0.0 CLI output.</sub>
 </p>
 
 <details>
-<summary><b>Real Omarchy menu screenshot</b></summary>
+<summary><b>Real Omarchy menu capture (legacy 1.x capture)</b></summary>
 <br>
 <div align="center">
-  <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy's Browser menu with Helium starburst, LibreWolf and Waterfox" width="420">
+  <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy's Browser menu with Helium's custom starburst font icon" width="420">
   <br>
-  <sub><b>Real capture</b> — the managed block running inside Omarchy's menu, showing Helium's custom starburst font icon.</sub>
+  <sub><b>Real capture</b> — shows Helium's custom starburst font icon rendered inside Omarchy's menu (taken before v2.0 trimmed the list to Helium &amp; Vivaldi).</sub>
 </div>
 </details>
 
@@ -71,7 +71,7 @@ never got a row.
 
 This project puts Helium first: its menu rows render the **real starburst** from
 the official app icon via a tiny bundled TrueType font (`OmarchyHeliumIcon`),
-and it leads every table, hint, and test.
+alongside **Vivaldi** (installed with its ffmpeg codecs in one step).
 
 ```bash
 omarchy-browsers install helium
@@ -85,21 +85,19 @@ omarchy-browsers default helium
 | | Browser | Package | Source | Command | Desktop ID | `--purge` paths (under `$HOME`) |
 |---|---|---|---|---|---|---|
 | <img src="assets/helium-app-icon.svg" width="18" alt=""> | **Helium** | `helium-browser-bin` | Omarchy repo | `helium-browser` | `helium.desktop` | `.config/helium` `.local/share/helium` `.cache/helium` |
-| 🌐 | **LibreWolf** | `librewolf` | official repo | `librewolf` | `librewolf.desktop` | `.librewolf` `.config/librewolf` `.cache/librewolf` |
-| 🦊 | **Waterfox** | `waterfox-bin` | AUR | `waterfox` | `waterfox.desktop` | `.waterfox` `.config/waterfox` `.local/share/waterfox` `.cache/waterfox` |
 | ◉ | **Vivaldi** | `vivaldi` + `vivaldi-ffmpeg-codecs` | official repo | `vivaldi` | `vivaldi-stable.desktop` | `.config/vivaldi` `.cache/vivaldi` `.local/share/vivaldi` |
-| 🦊 | **Floorp** | `floorp-bin` | AUR | `floorp` | `floorp.desktop` | `.floorp` `.config/floorp` `.cache/floorp` |
 
-Omarchy's stock browsers — **Chromium**, **Chrome**, **Brave**, **Brave Origin**,
-**Edge**, **Firefox**, **Zen**, and **Ladybird** — remain supported for
-`default` switching and removal fallback. Nothing here replaces them.
+Both browsers install directly from official/Omarchy repositories — no AUR
+build required. Omarchy's stock browsers (**Chromium**, **Chrome**, **Brave**,
+**Brave Origin**, **Edge**, **Firefox**, **Zen**, and **Ladybird**) remain
+supported for `default` switching and removal fallback.
 
 ---
 
 ## Font icons
 
 <p align="center">
-  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, LibreWolf U+F059F, Waterfox U+F269, Vivaldi U+F02AF, Floorp U+F269, and stock Ladybird U+E922" width="100%">
+  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+F02AF in Nerd Font, and stock Ladybird U+E922 in omarchy font" width="100%">
 </p>
 
 Omarchy renders each menu row's `icon` field as **text** in the row font, not
@@ -109,10 +107,7 @@ Helium displays its real starburst logo instead of a generic globe.
 | Browser | Menu glyph | Font family | Notification glyph | Notes |
 |---|---|---|---|---|
 | **Helium** | `U+E00B` | `OmarchyHeliumIcon` | `U+F02A0` | Bundled 1.1 KB TTF built from [helium-app-icon.svg](assets/helium-app-icon.svg) |
-| **LibreWolf** | `U+F059F` | Nerd Font | `U+F059F` | `nf-md-web` (globe) |
-| **Waterfox** | `U+F269` | Nerd Font | `U+F269` | `nf-fa-firefox` |
 | **Vivaldi** | `U+F02AF` | Nerd Font | `U+F02AF` | `nf-md-google_chrome` |
-| **Floorp** | `U+F269` | Nerd Font | `U+F269` | `nf-fa-firefox` |
 | **Ladybird** *(stock)* | `U+E922` | `omarchy` | `U+E922` | Shipped by Omarchy 4.6 |
 
 > [!IMPORTANT]
@@ -158,8 +153,7 @@ menu rows point at the new absolute path.
 
 </details>
 
-Full walkthrough (per-browser installs, skipping Helium, switching defaults):
-[docs/installation.md](docs/installation.md).
+Full walkthrough: [docs/installation.md](docs/installation.md).
 
 ---
 
@@ -171,7 +165,7 @@ omarchy-browsers <command> [options]
 
 | Command | What it does |
 |---|---|
-| `install <name…>` | install one or more browsers (`all` installs the full registry) |
+| `install <name…>` | install `helium`, `vivaldi`, or `all` |
 | `remove <name…>` | uninstall them; add `--purge` to wipe their profile data |
 | `default [<name>]` | print the default browser, or make `<name>` the default |
 | `status [--json]` | installed? default? which `.desktop` owns `http(s)`? |
@@ -195,9 +189,9 @@ Examples:
 ```bash
 omarchy-browsers status                   # table with yes/no and ✓ on default
 omarchy-browsers status --json | jq .     # stable schema: 1 JSON for scripts
-omarchy-browsers --dry-run install all    # rehearse a full install
-omarchy-browsers install librewolf waterfox vivaldi floorp
-omarchy-browsers remove waterfox --purge
+omarchy-browsers --dry-run install all    # rehearse installing Helium + Vivaldi
+omarchy-browsers install vivaldi          # installs vivaldi + vivaldi-ffmpeg-codecs
+omarchy-browsers remove vivaldi --purge
 omarchy-browsers default                  # prints e.g. helium.desktop
 ```
 
@@ -205,13 +199,13 @@ omarchy-browsers default                  # prints e.g. helium.desktop
 
 ## How the menu integration works
 
-`menu setup` owns one marker-delimited block inside
+`menu setup` owns one marker-delimited block (6 generated rows) inside
 `~/.config/omarchy/extensions/omarchy-menu.jsonc`:
 
 ```text
-Super+Space › Install › Browser          one row per browser, dimmed with ✓ once installed
-Super+Space › Remove  › Browser          one row per browser, hidden once removed
-Super+Space › Setup › Defaults › Browser one row per browser, ✓ on the current one
+Super+Space › Install › Browser          Helium & Vivaldi (dimmed with ✓ once installed)
+Super+Space › Remove  › Browser          Helium & Vivaldi (hidden once removed)
+Super+Space › Setup › Defaults › Browser Helium & Vivaldi (✓ on the current default)
 ```
 
 - Follows **Omarchy 4.6** conventions (`disabled` on install rows so installed
@@ -231,7 +225,8 @@ Super+Space › Setup › Defaults › Browser one row per browser, ✓ on the c
 - Only touches `~/.config/omarchy/extensions/omarchy-menu.jsonc` (inside its
   markers), `~/.local/share/fonts/OmarchyHeliumIcon.ttf`, and the
   `~/.local/bin/omarchy-browsers` symlink.
-- Packages install only through `omarchy pkg add` / `omarchy pkg aur add`.
+- Packages install only through `omarchy pkg add` (and custom AUR registry rows
+  remain supported via `omarchy pkg aur add`).
 - `remove` hands the default-browser role to an installed survivor first (or
   warns if none remain).
 - `--purge` deletes only the relative paths listed in `lib/browsers.tsv`,
@@ -244,7 +239,7 @@ Super+Space › Setup › Defaults › Browser one row per browser, ✓ on the c
 
 ```text
 bin/omarchy-browsers   dispatcher: parsing, help, exit codes
-lib/browsers.tsv       single source of truth (10 tab-separated columns)
+lib/browsers.tsv       single source of truth (Helium + Vivaldi, 10 columns)
 lib/core.sh            registry loader, install/remove/default/status
 lib/menu.sh            managed menu block, icon font, atomic write, validation
 lib/doctor.sh          ok / warn / fail diagnostics
@@ -254,7 +249,7 @@ docs/                  architecture, adding a browser, install, icon, troublesho
 ```
 
 ```bash
-tests/run.sh                 # 9 suites, 159 checks, sandboxed HOME
+tests/run.sh                 # 9 suites, sandboxed HOME
 tests/run.sh menu --verbose  # one suite, full output
 make check                   # bash -n + shellcheck (if installed) + tests
 ```
@@ -271,8 +266,8 @@ Three clean layers:
 
 **1. Remove browsers**
 ```bash
-omarchy-browsers remove librewolf --purge   # just one (with profile data)
-omarchy-browsers remove all --purge         # every browser in the registry
+omarchy-browsers remove vivaldi --purge   # just one (with profile data)
+omarchy-browsers remove all --purge       # remove Helium & Vivaldi + profiles
 ```
 
 **2. Remove only the menu integration (keeps browsers & CLI)**
@@ -319,12 +314,12 @@ More details in [docs/troubleshooting.md](docs/troubleshooting.md).
 
 | Document | Contents |
 |---|---|
-| [docs/installation.md](docs/installation.md) | step-by-step install, per-browser guides, switching, removing, uninstalling |
+| [docs/installation.md](docs/installation.md) | step-by-step install, Helium & Vivaldi guides, switching, removing, uninstalling |
 | [docs/architecture.md](docs/architecture.md) | layout, command flow, registry contract, invariants |
-| [docs/adding-a-browser.md](docs/adding-a-browser.md) | add a browser end to end |
+| [docs/adding-a-browser.md](docs/adding-a-browser.md) | add a browser back or add your own |
 | [docs/helium-icon.md](docs/helium-icon.md) | the `U+E00B` glyph, font build, advance-width trap, Qt cache |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | every symptom and its fix |
-| [CHANGELOG.md](CHANGELOG.md) | release history (`1.1.0` for Omarchy 4.6.2) |
+| [CHANGELOG.md](CHANGELOG.md) | release history (`2.0.0` — Helium & Vivaldi only) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | test harness, style, pull requests |
 
 ---
@@ -333,8 +328,8 @@ More details in [docs/troubleshooting.md](docs/troubleshooting.md).
 
 - [Omarchy](https://omarchy.org) and DHH for the desktop, menu model, and `omarchy-pkg-*` helpers.
 - [Helium](https://helium.computer) for the browser and official app icon.
-- The LibreWolf, Waterfox, Vivaldi, Floorp, and Ladybird projects.
+- The Vivaldi project.
 
 <div align="center">
-  <sub>MIT licensed · built for Omarchy 4.6+ on Arch Linux · not affiliated with Omarchy, Helium, or any browser vendor</sub>
+  <sub>MIT licensed · built for Omarchy 4.6+ on Arch Linux · not affiliated with Omarchy, Helium, or Vivaldi</sub>
 </div>

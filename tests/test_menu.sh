@@ -18,8 +18,8 @@ reset_state
 run_cli menu setup
 assert_status 0 "$STATUS"
 assert_file_exists "$MENU_FILE"
-assert_eq "15" "$(menu_rows)" "5 browsers × 3 rows"
-assert_contains "$OUT" "15 menu rows ready"
+assert_eq "6" "$(menu_rows)" "2 browsers × 3 rows"
+assert_contains "$OUT" "6 menu rows ready"
 
 test_case "setup installs the bundled Helium icon font"
 assert_file_exists "$FONT"
@@ -37,7 +37,7 @@ assert_contains "$(cat "$MENU_FILE")" '"iconFont": "OmarchyHeliumIcon"'
 assert_eq "3" "$(grep -c '"iconFont": "OmarchyHeliumIcon"' "$MENU_FILE")"
 
 test_case "other rows stay on their Nerd Font glyph"
-assert_not_contains "$(grep '"install.browser.librewolf"' "$MENU_FILE")" 'iconFont'
+assert_not_contains "$(grep '"install.browser.vivaldi"' "$MENU_FILE")" 'iconFont'
 
 test_case "setup restores a damaged icon font"
 printf 'not a font\n' >"$FONT"
@@ -62,7 +62,7 @@ assert_contains "$(cat "$MENU_FILE")" "\"checked\": \"'$ROOT/bin/omarchy-browser
 test_case "the generated file parses as JSONC"
 run_lib 'validate_menu "$XDG_CONFIG_HOME/omarchy/extensions/omarchy-menu.jsonc"'
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "validated 15 browser rows"
+assert_contains "$OUT" "validated 6 browser rows"
 
 test_case "validate_menu rejects invalid JSONC"
 printf '{ invalid jsonc\n' >"$TEST_TMP/broken-menu.jsonc"
@@ -103,7 +103,7 @@ run_cli menu setup
 assert_status 0 "$STATUS"
 assert_contains "$(cat "$MENU_FILE")" '"my.custom"'
 assert_contains "$(cat "$MENU_FILE")" '// my own tweaks'
-assert_eq "15" "$(menu_rows)"
+assert_eq "6" "$(menu_rows)"
 
 test_case "a second setup keeps the user row exactly once"
 run_cli menu setup
@@ -115,14 +115,14 @@ mkdir -p "$(dirname "$MENU_FILE")"
 printf '{}\n' >"$MENU_FILE"
 run_cli menu setup
 assert_status 0 "$STATUS"
-assert_eq "15" "$(menu_rows)"
+assert_eq "6" "$(menu_rows)"
 
 test_case "a stale block is replaced, not duplicated"
 reset_state
 run_cli menu setup
-sed -i 's/"label": "LibreWolf"/"label": "STALE"/' "$MENU_FILE"
+sed -i 's/"label": "Vivaldi"/"label": "STALE"/' "$MENU_FILE"
 run_cli menu setup
-assert_contains "$(cat "$MENU_FILE")" '"label": "LibreWolf"'
+assert_contains "$(cat "$MENU_FILE")" '"label": "Vivaldi"'
 assert_not_contains "$(cat "$MENU_FILE")" "STALE"
 assert_eq "1" "$(grep -c '>>> omarchy-browser-support' "$MENU_FILE")"
 
@@ -140,7 +140,7 @@ run_cli menu setup
 assert_status 0 "$STATUS"
 assert_not_contains "$(cat "$MENU_FILE")" "menu-setup.sh"
 assert_eq "1" "$(grep -c '"install.browser.helium"' "$MENU_FILE")"
-assert_eq "15" "$(menu_rows)"
+assert_eq "6" "$(menu_rows)"
 
 # ---------------------------------------------------------------------------
 echo "menu: status and teardown"
@@ -151,9 +151,9 @@ reset_state
 run_cli menu setup
 run_cli menu status
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "managed block present (15 rows)"
+assert_contains "$OUT" "managed block present (6 rows)"
 assert_contains "$OUT" "icon font installed: OmarchyHeliumIcon"
-assert_contains "$OUT" "validated 15 browser rows"
+assert_contains "$OUT" "validated 6 browser rows"
 
 test_case "status warns when setup has not run"
 reset_state

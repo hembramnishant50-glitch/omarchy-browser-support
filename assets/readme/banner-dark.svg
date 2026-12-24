@@ -41,7 +41,7 @@
 
   <!-- wordmark -->
   <text x="252" y="150" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="41" font-weight="800" fill="#F6F8FF" letter-spacing="-1.4">omarchy-browser-support</text>
-  <text x="254" y="188" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#98A5C9" letter-spacing="0.1">Helium first. Five browsers, one command.</text>
+  <text x="254" y="188" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#98A5C9" letter-spacing="0.1">Helium &amp; Vivaldi, managed in one command.</text>
   <rect x="254" y="202" width="210" height="2" rx="1" fill="url(#rule)"/>
 
   <!-- chips -->
@@ -52,8 +52,8 @@
     <rect x="536" y="222" width="152" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
     <text x="554" y="242">Omarchy 4 · Arch</text>
 
-    <rect x="702" y="222" width="118" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
-    <text x="720" y="242">AUR aware</text>
+    <rect x="702" y="222" width="166" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <text x="720" y="242">Helium · Vivaldi</text>
   </g>
 
   <!-- accent bar -->

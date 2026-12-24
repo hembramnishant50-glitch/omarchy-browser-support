@@ -44,32 +44,34 @@ assert_status 0 "$STATUS"
 assert_eq "vivaldi vivaldi-ffmpeg-codecs" "$(pkg_log)"
 
 # ---------------------------------------------------------------------------
-echo "install: AUR packages"
+echo "install: AUR packages (custom registry)"
 # ---------------------------------------------------------------------------
 
-test_case "waterfox is built from the AUR"
-reset_state
-run_cli install waterfox
-assert_status 0 "$STATUS"
-assert_eq "waterfox-bin" "$(aur_log)"
-assert_eq "" "$(pkg_log)" "AUR packages must not use omarchy pkg add"
+AUR_REGISTRY="$TEST_TMP/aur.tsv"
+printf '%s\n' $'customaur\tCustomAUR\tcustom-aur-bin\taur\tcustomaur\tcustomaur.desktop\tU+F269\t\t\t.config/customaur' >"$AUR_REGISTRY"
 
-test_case "floorp is built from the AUR"
+test_case "AUR rows route through omarchy pkg aur add"
 reset_state
-run_cli install floorp
-assert_eq "floorp-bin" "$(aur_log)"
+OUT=$(OMARCHY_BROWSERS_REGISTRY="$AUR_REGISTRY" "$ROOT/bin/omarchy-browsers" install customaur 2>&1)
+STATUS=$?
+assert_status 0 "$STATUS"
+assert_eq "custom-aur-bin" "$(aur_log)"
+assert_eq "" "$(pkg_log)" "AUR packages must not use omarchy pkg add"
 
 test_case "install checks AUR availability first"
 reset_state
-run_cli install floorp
+OUT=$(OMARCHY_BROWSERS_REGISTRY="$AUR_REGISTRY" "$ROOT/bin/omarchy-browsers" install customaur 2>&1)
+STATUS=$?
+assert_status 0 "$STATUS"
 assert_not_contains "$OUT" "AUR availability check failed"
 
 test_case "a failing AUR check only warns"
 reset_state
-AUR_ACCESSIBLE=1 run_cli install floorp
+OUT=$(AUR_ACCESSIBLE=1 OMARCHY_BROWSERS_REGISTRY="$AUR_REGISTRY" "$ROOT/bin/omarchy-browsers" install customaur 2>&1)
+STATUS=$?
 assert_status 0 "$STATUS" "the install should still be attempted"
 assert_contains "$OUT" "AUR availability check failed"
-assert_eq "floorp-bin" "$(aur_log)"
+assert_eq "custom-aur-bin" "$(aur_log)"
 
 # ---------------------------------------------------------------------------
 echo "install: multiple browsers"
@@ -77,18 +79,17 @@ echo "install: multiple browsers"
 
 test_case "several browsers in one call"
 reset_state
-run_cli install helium librewolf
+run_cli install helium vivaldi
 assert_status 0 "$STATUS"
-assert_eq "helium-browser-bin librewolf" "$(pkg_log)"
+assert_eq "helium-browser-bin vivaldi vivaldi-ffmpeg-codecs" "$(pkg_log)"
 assert_contains "$OUT" "2 browser(s) processed"
 
 test_case "'all' installs every managed browser"
 reset_state
 run_cli install all
 assert_status 0 "$STATUS"
-assert_contains "$(pkg_log)" "helium-browser-bin"
-assert_contains "$(pkg_log)" "vivaldi"
-assert_eq "waterfox-bin floorp-bin" "$(aur_log)"
+assert_eq "helium-browser-bin vivaldi vivaldi-ffmpeg-codecs" "$(pkg_log)"
+assert_eq "" "$(aur_log)"
 
 # ---------------------------------------------------------------------------
 echo "install: errors and dry-run"
@@ -99,7 +100,15 @@ reset_state
 run_cli install netscape
 assert_status 1 "$STATUS"
 assert_contains "$OUT" "unknown browser 'netscape'"
-assert_contains "$OUT" "helium librewolf waterfox vivaldi floorp"
+assert_contains "$OUT" "helium vivaldi"
+
+test_case "removed browsers are rejected"
+reset_state
+for removed in librewolf waterfox floorp; do
+  run_cli install "$removed"
+  assert_status 1 "$STATUS"
+  assert_contains "$OUT" "unknown browser '$removed'"
+done
 
 test_case "install without arguments is a usage error"
 run_cli install
@@ -113,12 +122,13 @@ assert_contains "$OUT" "unknown option for install"
 
 test_case "--dry-run changes nothing"
 reset_state
-run_cli --dry-run install helium waterfox
+run_cli --dry-run install helium vivaldi
 assert_status 0 "$STATUS"
 assert_contains "$OUT" "[dry-run]"
 assert_eq "" "$(pkg_log)"
 assert_eq "" "$(aur_log)"
 assert_file_missing "$TEST_STATE/installed/helium-browser-bin"
+assert_file_missing "$TEST_STATE/installed/vivaldi"
 
 test_case "--dry-run still validates the browser name"
 run_cli --dry-run install netscape

@@ -32,10 +32,9 @@ Two consequences worth knowing:
 - Because it is a font, it must be installed and cached before Qt can draw it —
   see [the restart](#the-restart) below.
 
-Every other browser in the registry keeps a Nerd Font glyph. Helium is the one
-case where the real mark is worth an extra file: Omarchy ships
-`helium-browser-bin` but has no menu row for it, and a generic globe would make
-it indistinguishable from LibreWolf.
+Vivaldi keeps a Nerd Font glyph. Helium is the one case where the real mark is
+worth an extra file: Omarchy ships `helium-browser-bin` but has no menu row for
+it, and a generic globe would hide its identity.
 
 ---
 

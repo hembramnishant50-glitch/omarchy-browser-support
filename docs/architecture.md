@@ -59,11 +59,8 @@ Columns, in order:
 Current contents:
 
 ```text
-helium     Helium     helium-browser-bin   repo  helium-browser   helium.desktop
-librewolf  LibreWolf  librewolf            repo  librewolf        librewolf.desktop
-waterfox   Waterfox   waterfox-bin         aur   waterfox         waterfox.desktop
-vivaldi    Vivaldi    vivaldi,vivaldi-ffmpeg-codecs repo vivaldi  vivaldi-stable.desktop
-floorp     Floorp     floorp-bin           aur   floorp           floorp.desktop
+helium     Helium     helium-browser-bin            repo  helium-browser   helium.desktop
+vivaldi    Vivaldi    vivaldi,vivaldi-ffmpeg-codecs repo  vivaldi          vivaldi-stable.desktop
 ```
 
 ### Why the primary package matters
@@ -91,7 +88,7 @@ It fails loudly (exit 1, with the line number) on:
 
 Fields are split by a hand-written `split_tsv`, not `IFS=$'\t' read -a`, because
 the latter collapses empty fields and the optional columns (`menu_glyph`,
-`icon_font`) are empty for four of the five browsers.
+`icon_font`) are empty for Vivaldi.
 
 Glyph columns accept `U+XXXX` (decoded to real UTF-8 bytes at load time, so the
 file stays ASCII and editable) or a literal character.
@@ -145,7 +142,7 @@ definition. `lib/menu.sh` owns exactly one marked block in that file:
 
 ```text
 // >>> omarchy-browser-support
-...15 generated rows...
+...6 generated rows...
 // <<< omarchy-browser-support
 ```
 

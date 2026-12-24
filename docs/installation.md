@@ -24,8 +24,8 @@ time.
 |---|---|
 | [Omarchy](https://omarchy.org) | 4.x (Arch Linux). Tested against `Omarchy 4.6.2-1`. |
 | Bash | 4.3 or newer (5.x on current Arch). |
-| Arch Linux packages | `pacman` and, for AUR browsers, the package manager Omarchy uses (it installs `yay` on demand). |
-| Network | needed for first install (Omarchy repos / AUR). |
+| Arch Linux packages | `pacman` (both Helium and Vivaldi come from official/Omarchy repositories). |
+| Network | needed for first install (Omarchy / Arch repos). |
 
 No other dependencies. The tool is Bash only, and it degrades gracefully when
 optional tools are absent.
@@ -63,15 +63,12 @@ rows appear immediately.
 
 ---
 
-## 2. Choose a browser
+## 2. Supported browsers
 
 | Browser | Registry id | Packages | Source | CLI command | Desktop id | Profile paths |
 |---|---|---|---|---|---|---|
-| **Helium** | `helium` | `helium-browser-bin` | official repo | `helium-browser` | `helium.desktop` | `~/.config/helium …` |
-| **LibreWolf** | `librewolf` | `librewolf` | official repo | `librewolf` | `librewolf.desktop` | `~/.librewolf` |
-| **Waterfox** | `waterfox` | `waterfox-bin` | AUR | `waterfox` | `waterfox.desktop` | `~/.waterfox` |
+| **Helium** | `helium` | `helium-browser-bin` | Omarchy repo | `helium-browser` | `helium.desktop` | `~/.config/helium …` |
 | **Vivaldi** | `vivaldi` | `vivaldi`, `vivaldi-ffmpeg-codecs` | official repo | `vivaldi` | `vivaldi-stable.desktop` | `~/.config/vivaldi` |
-| **Floorp** | `floorp` | `floorp-bin` | AUR | `floorp` | `floorp.desktop` | `~/.floorp`, `~/.config/floorp`, `~/.cache/floorp` |
 
 Omarchy's stock browsers (Chromium, Chrome, Brave, Brave Origin, Edge, Firefox,
 Zen, Ladybird) can also be set as the default through the same default-browser
@@ -92,29 +89,8 @@ omarchy-browsers default helium
 
 Helium is the only browser in the registry with its **real starburst** in the
 menu, rendered through the bundled `OmarchyHeliumIcon` font (glyph `U+E00B`) and
-installed automatically by `menu setup`. If the row shows a box or tofu, follow
-[docs/helium-icon.md](helium-icon.md).
-
-### LibreWolf
-
-```bash
-cd omarchy-browser-support
-./install.sh
-omarchy-browsers install librewolf
-omarchy-browsers default librewolf
-```
-
-### Waterfox
-
-```bash
-cd omarchy-browser-support
-./install.sh
-omarchy-browsers install waterfox
-omarchy-browsers default waterfox
-```
-
-Waterfox comes from the AUR, so the install runs through Omarchy's AUR flow
-(`omarchy pkg aur add waterfox-bin`).
+installed automatically by `menu setup`. If the row shows `Ḡ`, a box or tofu,
+run `omarchy restart shell` (see [docs/helium-icon.md](helium-icon.md)).
 
 ### Vivaldi
 
@@ -129,19 +105,7 @@ Vivaldi installs **two** packages together — the browser and the ffmpeg codecs
 because the registry lists them as one install. The Install menu row becomes
 disabled with a `✓` only when the *primary* package (`vivaldi`) is present.
 
-### Floorp
-
-```bash
-cd omarchy-browser-support
-./install.sh
-omarchy-browsers install floorp
-omarchy-browsers default floorp
-```
-
-Floorp is AUR-hosted; `omarchy-browsers install floorp` routes through the AUR
-flow as well.
-
-### All of them
+### Both Helium and Vivaldi
 
 ```bash
 cd omarchy-browser-support
@@ -149,21 +113,7 @@ cd omarchy-browser-support
 omarchy-browsers install all
 ```
 
-Installs every browser in the registry.
-
-### Just LibreWolf, Waterfox, Vivaldi or Floorp — and skip Helium
-
-If you only want the Gecko- and Chromium-fork browsers and not Helium:
-
-```bash
-cd omarchy-browser-support
-./install.sh
-omarchy-browsers install librewolf waterfox vivaldi floorp
-omarchy-browsers default librewolf
-```
-
-Add or remove names from that list to taste; `install` accepts several names at
-once, and `default` takes whichever of them you picked.
+Installs both browsers in the registry.
 
 ---
 
@@ -192,7 +142,7 @@ any order, and switching is just:
 
 ```bash
 cd omarchy-browser-support
-omarchy-browsers default <name>   # e.g. librewolf
+omarchy-browsers default <name>   # e.g. vivaldi
 ```
 
 The default row embeds a check command, so the ✓ updates after the switch.
@@ -247,7 +197,7 @@ Full symptom list: [docs/troubleshooting.md](troubleshooting.md).
 
 ## Manuals for specific browsers (long form)
 
-- **Switching to LibreWolf / Waterfox / Vivaldi / Floorp / a stock browser** — see
+- **Switching between Helium, Vivaldi, or a stock browser** — see
   the [Commands reference in the README](../README.md#commands).
 - **Adding your own browser to the registry** — [docs/adding-a-browser.md](adding-a-browser.md).
 - **Why Helium has a font instead of a Nerd Font glyph** — [docs/helium-icon.md](helium-icon.md).

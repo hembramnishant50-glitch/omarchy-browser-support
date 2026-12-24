@@ -17,7 +17,7 @@
 set -euo pipefail
 
 # shellcheck disable=SC2034 # read by bin/omarchy-browsers
-OMARCHY_BROWSERS_VERSION="1.1.0"
+OMARCHY_BROWSERS_VERSION="2.0.0"
 OMARCHY_BROWSERS_ROOT="${OMARCHY_BROWSERS_ROOT:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
 OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
 REGISTRY_FILE="${OMARCHY_BROWSERS_REGISTRY:-$OMARCHY_BROWSERS_ROOT/lib/browsers.tsv}"

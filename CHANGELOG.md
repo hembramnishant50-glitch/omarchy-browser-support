@@ -8,6 +8,28 @@ All notable changes to this project are documented here. The format follows
 
 Nothing yet.
 
+## [2.0.0] — 2026-12-24
+
+Streamlined browser registry to **Helium** and **Vivaldi** only.
+
+### Changed
+
+- **Registry narrowed to Helium and Vivaldi** (`lib/browsers.tsv`): generates
+  6 menu rows (2 browsers × install / remove / default). Both install from
+  official/Omarchy repositories with no AUR builds required.
+- **`doctor` repository check** skips AUR reachability when no registered
+  browser uses `source=aur`, avoiding unnecessary network waits.
+- **README, banners, font-icons card, and preview SVGs** updated to focus on
+  Helium and Vivaldi (with stock Omarchy 4.6 Ladybird documented as a fallback).
+- **Tests updated** to pin `helium` and `vivaldi` (6 menu rows), while keeping
+  AUR routing coverage via a temporary custom registry in `tests/test_install.sh`.
+
+### Removed
+
+- Managed support for `librewolf`, `waterfox`, and `floorp` from
+  `lib/browsers.tsv`. (Stock Omarchy browsers remain available for `default`
+  switching and removal fallback.)
+
 ## [1.1.0] — 2026-12-24
 
 Updated for **Omarchy 4.6.x** (`4.6.2-1`).
@@ -101,6 +123,7 @@ dispatcher and a single registry.
 
 - The thirteen per-browser scripts, superseded by the dispatcher and registry.
 
-[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hembramnishant50-glitch/omarchy-browser-support/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" fill="none" role="img" aria-label="Omarchy 4.6.2 menu and CLI preview for omarchy-browser-support">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" fill="none" role="img" aria-label="Omarchy 4.6.2 menu and CLI preview for Helium and Vivaldi">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="470" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="430" gradientUnits="userSpaceOnUse">
       <stop stop-color="#080B16"/>
       <stop offset="1" stop-color="#11182F"/>
     </linearGradient>
@@ -13,29 +13,37 @@
     </pattern>
   </defs>
 
-  <rect width="1200" height="470" rx="22" fill="url(#bg)"/>
-  <rect width="1200" height="470" rx="22" fill="url(#dots)"/>
+  <rect width="1200" height="430" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="430" rx="22" fill="url(#dots)"/>
   <rect x="0" y="0" width="1200" height="3" rx="1.5" fill="url(#rule)"/>
 
   <!-- Top title -->
   <text x="44" y="42" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="18" font-weight="750" fill="#F6F8FF">Omarchy 4.6.2 Preview</text>
-  <text x="1156" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12" fill="#8C99BF">Super+Space › Install › Browser · CLI v1.1.0</text>
+  <text x="1156" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="12" fill="#8C99BF">Super+Space › Install › Browser · CLI v2.0.0</text>
 
   <!-- Left panel: Omarchy 4.6.2 Menu mockup -->
-  <g transform="translate(44, 64)">
-    <rect width="380" height="368" rx="14" fill="#131622" stroke="#F0AE81" stroke-opacity="0.7" stroke-width="1.6"/>
-    <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="14" fill="#9AA3BD">←  Browser...</text>
+  <g transform="translate(44, 66)">
+    <rect width="380" height="322" rx="14" fill="#131622" stroke="#F0AE81" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="14" fill="#9AA3BD">←  Browser...</text>
 
-    <!-- Firefox -->
-    <g transform="translate(20, 52)">
+    <!-- Chrome (stock) -->
+    <g transform="translate(20, 62)">
+      <circle cx="22" cy="18" r="8" fill="none" stroke="#CDD6F4" stroke-width="1.5"/>
+      <circle cx="22" cy="18" r="3" fill="#CDD6F4"/>
+      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Chrome</text>
+      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#5D6785">stock</text>
+    </g>
+
+    <!-- Firefox (stock) -->
+    <g transform="translate(20, 108)">
       <circle cx="22" cy="18" r="8" fill="#CDD6F4"/>
       <circle cx="24" cy="15" r="4.2" fill="#131622"/>
       <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Firefox</text>
       <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#5D6785">stock</text>
     </g>
 
-    <!-- Ladybird -->
-    <g transform="translate(20, 92)">
+    <!-- Ladybird (stock) -->
+    <g transform="translate(20, 154)">
       <g transform="translate(22, 18)" fill="none" stroke="#CDD6F4" stroke-width="1.5">
         <ellipse rx="8.5" ry="4.5" transform="rotate(-32)"/>
         <ellipse rx="8.5" ry="4.5" transform="rotate(32)"/>
@@ -45,36 +53,17 @@
     </g>
 
     <!-- Helium (selected row) -->
-    <g transform="translate(16, 134)">
-      <rect width="348" height="44" rx="9" fill="#23283A"/>
-      <g transform="translate(15, 11) scale(0.088)">
+    <g transform="translate(16, 200)">
+      <rect width="348" height="46" rx="9" fill="#23283A"/>
+      <g transform="translate(15, 12) scale(0.088)">
         <path d="M145.966 207.813L128 221L110.034 207.813L118.198 144.891L67.4689 183.379L47 174.5L49.4993 152.438L108.391 128L49.4993 103.562L47 81.5L67.4689 72.6214L118.198 111.109L110.034 48.1871L128 35L145.966 48.1871L137.802 111.109L188.531 72.6214L209 81.5L206.501 103.562L147.609 128L206.501 152.438L209 174.5L188.531 183.379L137.802 144.891L145.966 207.813Z" fill="#F0AE81"/>
       </g>
-      <text x="52" y="27" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15.5" font-weight="600" fill="#F0AE81">Helium</text>
-      <text x="330" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#9AA8D8">U+E00B</text>
+      <text x="52" y="28" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15.5" font-weight="600" fill="#F0AE81">Helium</text>
+      <text x="330" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#9AA8D8">U+E00B</text>
     </g>
 
-    <!-- LibreWolf (disabled + checkmark, Omarchy 4.6) -->
-    <g transform="translate(20, 186)" opacity="0.42">
-      <g transform="translate(22, 18)" stroke="#CDD6F4" stroke-width="1.4" fill="none">
-        <circle r="8.5"/>
-        <ellipse rx="3.8" ry="8.5"/>
-        <line x1="-8.5" y1="0" x2="8.5" y2="0"/>
-      </g>
-      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">LibreWolf  ✓</text>
-      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#CDD6F4">disabled</text>
-    </g>
-
-    <!-- Waterfox -->
-    <g transform="translate(20, 226)">
-      <circle cx="22" cy="18" r="8" fill="#CDD6F4"/>
-      <circle cx="24" cy="15" r="4.2" fill="#131622"/>
-      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Waterfox</text>
-      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#8C99BF">AUR</text>
-    </g>
-
-    <!-- Vivaldi -->
-    <g transform="translate(20, 266)">
+    <!-- Vivaldi (disabled + checkmark example) -->
+    <g transform="translate(20, 258)" opacity="0.44">
       <g transform="translate(22, 18)">
         <circle r="8.2" fill="none" stroke="#CDD6F4" stroke-width="1.4"/>
         <circle r="3" fill="#CDD6F4"/>
@@ -82,23 +71,14 @@
         <line x1="-2.6" y1="1.5" x2="-6.2" y2="-4.6" stroke="#CDD6F4" stroke-width="1.4" stroke-linecap="round"/>
         <line x1="2.6" y1="1.5" x2="-1" y2="7.6" stroke="#CDD6F4" stroke-width="1.4" stroke-linecap="round"/>
       </g>
-      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Vivaldi</text>
-      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#6F7DA6">repo</text>
-    </g>
-
-    <!-- Floorp -->
-    <g transform="translate(20, 306)">
-      <circle cx="22" cy="18" r="8" fill="#CDD6F4"/>
-      <circle cx="24" cy="15" r="4.2" fill="#131622"/>
-      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Floorp</text>
-      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10.5" fill="#8C99BF">AUR</text>
+      <text x="48" y="23" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="15" fill="#CDD6F4">Vivaldi  ✓</text>
+      <text x="322" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="10" fill="#CDD6F4">disabled</text>
     </g>
   </g>
 
   <!-- Right panel: Terminal CLI output -->
-  <g transform="translate(454, 64)">
-    <rect width="702" height="368" rx="14" fill="#0E1220" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
-    <!-- Window bar -->
+  <g transform="translate(454, 66)">
+    <rect width="702" height="322" rx="14" fill="#0E1220" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
     <rect width="702" height="36" rx="14" fill="#FFFFFF" fill-opacity="0.035"/>
     <rect y="22" width="702" height="14" fill="#FFFFFF" fill-opacity="0.035"/>
     <circle cx="22" cy="18" r="5.5" fill="#FF5F56"/>
@@ -106,67 +86,45 @@
     <circle cx="58" cy="18" r="5.5" fill="#27C93F"/>
     <text x="351" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11.5" fill="#8C99BF">omarchy-browsers — status &amp; doctor</text>
 
-    <!-- Terminal text -->
     <g xml:space="preserve" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">
-      <text x="24" y="66" fill="#7EE787">$</text>
-      <text x="38" y="66" fill="#F6F8FF">omarchy-browsers status</text>
+      <text x="24" y="68" fill="#7EE787">$</text>
+      <text x="38" y="68" fill="#F6F8FF">omarchy-browsers status</text>
 
-      <text x="24" y="90" fill="#79C0FF">Default browser: google-chrome.desktop</text>
+      <text x="24" y="94" fill="#79C0FF">Default browser: vivaldi-stable.desktop</text>
 
-      <text x="24" y="118" font-weight="700" fill="#F6F8FF">NAME</text>
-      <text x="116" y="118" font-weight="700" fill="#F6F8FF">DISPLAY</text>
-      <text x="208" y="118" font-weight="700" fill="#F6F8FF">INSTALLED</text>
-      <text x="294" y="118" font-weight="700" fill="#F6F8FF">DEFAULT</text>
-      <text x="366" y="118" font-weight="700" fill="#F6F8FF">DESKTOP ENTRY</text>
-      <text x="530" y="118" font-weight="700" fill="#F6F8FF">COMMAND</text>
+      <text x="24" y="126" font-weight="700" fill="#F6F8FF">NAME</text>
+      <text x="116" y="126" font-weight="700" fill="#F6F8FF">DISPLAY</text>
+      <text x="208" y="126" font-weight="700" fill="#F6F8FF">INSTALLED</text>
+      <text x="294" y="126" font-weight="700" fill="#F6F8FF">DEFAULT</text>
+      <text x="366" y="126" font-weight="700" fill="#F6F8FF">DESKTOP ENTRY</text>
+      <text x="536" y="126" font-weight="700" fill="#F6F8FF">COMMAND</text>
 
-      <text x="24" y="139" fill="#E3E9F8">helium</text>
-      <text x="116" y="139" fill="#E3E9F8">Helium</text>
-      <text x="208" y="139" fill="#8C99BF">no</text>
-      <text x="294" y="139" fill="#8C99BF">·</text>
-      <text x="366" y="139" fill="#8C99BF">—</text>
-      <text x="530" y="139" fill="#E3E9F8">helium-browser</text>
+      <text x="24" y="149" fill="#8C99BF">helium</text>
+      <text x="116" y="149" fill="#8C99BF">Helium</text>
+      <text x="208" y="149" fill="#8C99BF">no</text>
+      <text x="294" y="149" fill="#8C99BF">·</text>
+      <text x="366" y="149" fill="#8C99BF">—</text>
+      <text x="536" y="149" fill="#8C99BF">helium-browser</text>
 
-      <text x="24" y="159" fill="#E3E9F8">librewolf</text>
-      <text x="116" y="159" fill="#E3E9F8">LibreWolf</text>
-      <text x="208" y="159" fill="#7EE787">yes</text>
-      <text x="294" y="159" fill="#8C99BF">·</text>
-      <text x="366" y="159" fill="#E3E9F8">librewolf.desktop</text>
-      <text x="530" y="159" fill="#E3E9F8">librewolf</text>
+      <text x="24" y="171" fill="#E3E9F8">vivaldi</text>
+      <text x="116" y="171" fill="#E3E9F8">Vivaldi</text>
+      <text x="208" y="171" fill="#7EE787">yes</text>
+      <text x="294" y="171" fill="#7EE787">✓</text>
+      <text x="366" y="171" fill="#E3E9F8">vivaldi-stable.desktop</text>
+      <text x="536" y="171" fill="#E3E9F8">vivaldi</text>
 
-      <text x="24" y="179" fill="#8C99BF">waterfox</text>
-      <text x="116" y="179" fill="#8C99BF">Waterfox</text>
-      <text x="208" y="179" fill="#8C99BF">no</text>
-      <text x="294" y="179" fill="#8C99BF">·</text>
-      <text x="366" y="179" fill="#8C99BF">—</text>
-      <text x="530" y="179" fill="#8C99BF">waterfox</text>
+      <line x1="24" y1="196" x2="678" y2="196" stroke="#FFFFFF" stroke-opacity="0.08"/>
 
-      <text x="24" y="199" fill="#8C99BF">vivaldi</text>
-      <text x="116" y="199" fill="#8C99BF">Vivaldi</text>
-      <text x="208" y="199" fill="#8C99BF">no</text>
-      <text x="294" y="199" fill="#8C99BF">·</text>
-      <text x="366" y="199" fill="#8C99BF">—</text>
-      <text x="530" y="199" fill="#8C99BF">vivaldi</text>
+      <text x="24" y="224" fill="#7EE787">$</text>
+      <text x="38" y="224" fill="#F6F8FF">omarchy-browsers doctor</text>
 
-      <text x="24" y="219" fill="#8C99BF">floorp</text>
-      <text x="116" y="219" fill="#8C99BF">Floorp</text>
-      <text x="208" y="219" fill="#8C99BF">no</text>
-      <text x="294" y="219" fill="#8C99BF">·</text>
-      <text x="366" y="219" fill="#8C99BF">—</text>
-      <text x="530" y="219" fill="#8C99BF">floorp</text>
-
-      <line x1="24" y1="238" x2="678" y2="238" stroke="#FFFFFF" stroke-opacity="0.08"/>
-
-      <text x="24" y="264" fill="#7EE787">$</text>
-      <text x="38" y="264" fill="#F6F8FF">omarchy-browsers doctor</text>
-
-      <text x="24" y="288" fill="#7EE787">  ok  </text><text x="72" y="288" fill="#CDD6F4">Omarchy 4.6.2-1 at /usr/share/omarchy</text>
-      <text x="24" y="308" fill="#7EE787">  ok  </text><text x="72" y="308" fill="#CDD6F4">icon font installed: OmarchyHeliumIcon</text>
-      <text x="24" y="328" fill="#7EE787">  ok  </text><text x="72" y="328" fill="#CDD6F4">menu file parses and merges cleanly (validated 15 browser rows)</text>
-      <text x="24" y="348" fill="#7EE787">all checks passed</text>
+      <text x="24" y="248" fill="#7EE787">  ok  </text><text x="72" y="248" fill="#CDD6F4">Omarchy 4.6.2-1 at /usr/share/omarchy</text>
+      <text x="24" y="268" fill="#7EE787">  ok  </text><text x="72" y="268" fill="#CDD6F4">2 browsers: helium vivaldi</text>
+      <text x="24" y="288" fill="#7EE787">  ok  </text><text x="72" y="288" fill="#CDD6F4">menu file parses and merges cleanly (validated 6 browser rows)</text>
+      <text x="24" y="308" fill="#7EE787">all checks passed</text>
     </g>
   </g>
 
   <!-- Caption -->
-  <text x="44" y="452" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#6F7DA6">Illustrated preview (mocked layout + real v1.1.0 CLI output) · See real capture below (assets/readme/menu.png)</text>
+  <text x="44" y="410" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', monospace" font-size="11" fill="#6F7DA6">Illustrated preview (mocked layout + v2.0.0 CLI output) · Managed rows: Helium &amp; Vivaldi (6 menu rows)</text>
 </svg>

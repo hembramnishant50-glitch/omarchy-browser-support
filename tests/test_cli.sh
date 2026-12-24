@@ -29,18 +29,21 @@ assert_status 0 "$STATUS"
 assert_contains "$OUT" "BROWSERS"
 
 test_case "help lists the managed browsers and stock browsers including ladybird"
-for name in helium librewolf waterfox vivaldi floorp; do
+for name in helium vivaldi; do
   assert_contains "$OUT" "  $name" "help should list '$name'"
 done
+assert_not_contains "$OUT" "librewolf"
+assert_not_contains "$OUT" "waterfox"
+assert_not_contains "$OUT" "floorp"
 assert_contains "$OUT" "ladybird"
 assert_contains "$OUT" "Super+Space"
 
 test_case "version prints the tool and Omarchy versions"
 run_cli version
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "omarchy-browsers 1.1.0"
+assert_contains "$OUT" "omarchy-browsers 2.0.0"
 assert_contains "$OUT" "omarchy: 4.6.2-1"
-assert_contains "$OUT" "browsers: helium"
+assert_contains "$OUT" "browsers: helium vivaldi"
 
 test_case "-V and --version map to version"
 run_cli -V
@@ -69,13 +72,14 @@ assert_contains "$OUT" "NAME"
 assert_contains "$OUT" "DISPLAY"
 assert_contains "$OUT" "SOURCE"
 assert_contains "$OUT" "PACKAGES"
-for name in helium librewolf waterfox vivaldi floorp; do
+for name in helium vivaldi; do
   assert_contains "$OUT" "$name"
 done
 
-test_case "list marks AUR browsers"
-assert_contains "$OUT" "aur"
+test_case "list marks repository browsers"
+assert_contains "$OUT" "repo"
 assert_contains "$OUT" "helium-browser-bin"
+assert_contains "$OUT" "vivaldi-ffmpeg-codecs"
 
 test_case "ls is an alias for list"
 run_cli ls
@@ -90,7 +94,7 @@ test_case "status shows every browser"
 reset_state
 run_cli status
 assert_status 0 "$STATUS"
-for name in helium librewolf waterfox vivaldi floorp; do
+for name in helium vivaldi; do
   assert_contains "$OUT" "$name"
 done
 
@@ -120,10 +124,10 @@ reset_state
 run_cli status --json
 assert_status 0 "$STATUS"
 if command -v node >/dev/null 2>&1; then
-  printf '%s' "$OUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.browsers.length!==5)process.exit(1)})'
+  printf '%s' "$OUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.browsers.length!==2)process.exit(1)})'
   assert_status 0 "$?" "node rejected the JSON"
 else
-  printf '%s' "$OUT" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["browsers"])==5'
+  printf '%s' "$OUT" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d["browsers"])==2'
   assert_status 0 "$?" "python rejected the JSON"
 fi
 

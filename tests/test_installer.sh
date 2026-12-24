@@ -29,7 +29,7 @@ test_case "the linked command runs"
 OUT=$("$LINK" version 2>&1)
 STATUS=$?
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "omarchy-browsers 1.1.0"
+assert_contains "$OUT" "omarchy-browsers 2.0.0"
 
 test_case "a second install is idempotent"
 run_installer --no-menu
@@ -69,7 +69,7 @@ reset_state
 run_installer
 assert_status 0 "$STATUS"
 assert_file_exists "$MENU_FILE"
-assert_contains "$OUT" "15 menu rows ready"
+assert_contains "$OUT" "6 menu rows ready"
 
 test_case "--no-menu skips the menu"
 reset_state

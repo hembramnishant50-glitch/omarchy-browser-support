@@ -19,7 +19,7 @@ assert_contains "$OUT" "Browsers"
 assert_contains "$OUT" "all checks passed"
 
 test_case "doctor reports the registry contents"
-assert_contains "$OUT" "5 browsers: helium librewolf waterfox vivaldi floorp"
+assert_contains "$OUT" "2 browsers: helium vivaldi"
 
 test_case "doctor warns before menu setup"
 assert_contains "$OUT" "menu file does not exist yet"

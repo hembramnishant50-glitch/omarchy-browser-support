@@ -72,7 +72,7 @@ assert_contains "$OUT" "unknown browser 'netscape'"
 assert_contains "$OUT" "chromium"
 
 test_case "two browser names are a usage error"
-run_cli default helium librewolf
+run_cli default helium vivaldi
 assert_status 2 "$STATUS"
 assert_contains "$OUT" "default takes one browser"
 

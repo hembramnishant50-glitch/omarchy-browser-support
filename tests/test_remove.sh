@@ -98,13 +98,14 @@ assert_contains "$(cat "$TEST_STATE/notify.log" 2>/dev/null)" "Firefox is now th
 test_case "handover prefers another managed browser when no stock one is installed"
 reset_state
 fake_package helium-browser-bin
-fake_package librewolf
+fake_package vivaldi
+fake_package vivaldi-ffmpeg-codecs
 fake_desktop helium.desktop helium-browser
-fake_desktop librewolf.desktop librewolf
+fake_desktop vivaldi-stable.desktop vivaldi
 set_default_desktop helium.desktop
 run_cli remove helium
 assert_status 0 "$STATUS"
-assert_eq "librewolf.desktop" "$(current)"
+assert_eq "vivaldi-stable.desktop" "$(current)"
 
 test_case "no survivor means a warning, not a failure"
 reset_state
@@ -119,12 +120,13 @@ assert_contains "$OUT" "Helium removed"
 test_case "removing a non-default browser leaves the default alone"
 reset_state
 fake_package helium-browser-bin
-fake_package librewolf
+fake_package vivaldi
+fake_package vivaldi-ffmpeg-codecs
 fake_desktop helium.desktop helium-browser
-fake_desktop librewolf.desktop librewolf
-set_default_desktop librewolf.desktop
+fake_desktop vivaldi-stable.desktop vivaldi
+set_default_desktop vivaldi-stable.desktop
 run_cli remove helium
-assert_eq "librewolf.desktop" "$(current)"
+assert_eq "vivaldi-stable.desktop" "$(current)"
 
 # ---------------------------------------------------------------------------
 echo "remove: multiple, errors and dry-run"
@@ -133,16 +135,17 @@ echo "remove: multiple, errors and dry-run"
 test_case "several browsers in one call"
 reset_state
 fake_package helium-browser-bin
-fake_package librewolf
-run_cli remove helium librewolf
+fake_package vivaldi
+fake_package vivaldi-ffmpeg-codecs
+run_cli remove helium vivaldi
 assert_status 0 "$STATUS"
-assert_eq "helium-browser-bin librewolf" "$(drop_log)"
+assert_eq "helium-browser-bin vivaldi vivaldi-ffmpeg-codecs" "$(drop_log)"
 
 test_case "'all' processes every managed browser"
 reset_state
 run_cli remove all
 assert_status 0 "$STATUS"
-assert_contains "$OUT" "5 browser(s) processed"
+assert_contains "$OUT" "2 browser(s) processed"
 
 test_case "an unknown browser is rejected"
 run_cli remove netscape

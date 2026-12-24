@@ -13,10 +13,7 @@ test_case "loads every managed browser"
 run_lib 'printf "%s\n" "${BROWSER_NAMES[@]}"'
 assert_status 0 "$STATUS" "core.sh must load in the sandbox"
 assert_eq "helium
-librewolf
-waterfox
-vivaldi
-floorp" "$OUT" "registry order changed"
+vivaldi" "$OUT" "registry order changed"
 
 test_case "helium is the flagship row"
 run_lib 'printf "%s|%s|%s|%s|%s\n" "$(browser_display helium)" \
@@ -56,8 +53,8 @@ run_lib 'menu_icon_fonts'
 assert_eq "OmarchyHeliumIcon" "$OUT"
 
 test_case "rows without a menu glyph fall back to the notification glyph"
-run_lib 'browser_menu_glyph librewolf | od -An -tx1 | tr -d " \n"'
-assert_eq "f3b0969f" "$OUT"
+run_lib 'browser_menu_glyph vivaldi | od -An -tx1 | tr -d " \n"'
+assert_eq "f3b08aaf" "$OUT"
 
 test_case "purge paths stay inside HOME"
 run_lib 'for p in ${BROWSER_PURGE[helium]}; do case $p in /*|*..*) echo unsafe;; esac; done'
@@ -124,6 +121,6 @@ cp "$ROOT/lib/browsers.tsv" "$TEST_TMP/comments.tsv"
 printf '\n# just a comment\n\n' >>"$TEST_TMP/comments.tsv"
 OUT=$(OMARCHY_BROWSERS_REGISTRY="$TEST_TMP/comments.tsv" \
   bash -c 'source "$1/lib/core.sh"; printf "%s\n" "${#BROWSER_NAMES[@]}"' _ "$ROOT" 2>&1)
-assert_eq "5" "$OUT"
+assert_eq "2" "$OUT"
 
 finish

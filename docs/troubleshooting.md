@@ -127,14 +127,15 @@ the file (or delete it — setup recreates a minimal one) and rerun.
 
 ## Browsers
 
-### `install` fails on an AUR browser
+### `install` fails on a custom AUR browser
 
-Waterfox and Floorp are AUR packages. The tool calls `omarchy pkg aur add`,
+Helium and Vivaldi both come from official/Omarchy repositories, but if you add
+an AUR browser to `lib/browsers.tsv`, the tool calls `omarchy pkg aur add`,
 which needs `yay` and a working network path to the AUR.
 
 ```bash
 omarchy pkg aur accessible
-omarchy-browsers --dry-run install waterfox    # see the exact command
+omarchy-browsers --dry-run install <name>      # see the exact command
 ```
 
 If the AUR is unreachable, `doctor` says so in its *Repositories* section.

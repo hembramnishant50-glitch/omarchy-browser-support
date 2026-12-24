@@ -186,6 +186,14 @@ doctor_check_browsers() {
 
 doctor_check_aur() {
   doctor_head "Repositories"
+  local has_aur=0 name
+  for name in "${BROWSER_NAMES[@]}"; do
+    [[ $(browser_source "$name") == aur ]] && { has_aur=1; break; }
+  done
+  if (( ! has_aur )); then
+    doctor_ok "all registered browsers come from official/Omarchy repositories"
+    return 0
+  fi
   if [[ -n ${DRY_RUN:-} ]]; then
     doctor_ok "AUR reachability skipped (dry run)"
     return 0
@@ -196,7 +204,7 @@ doctor_check_aur() {
   if omarchy pkg aur accessible >/dev/null 2>&1; then
     doctor_ok "AUR is reachable"
   else
-    doctor_warn "AUR is not reachable — Waterfox and Floorp cannot be installed right now"
+    doctor_warn "AUR is not reachable — AUR browsers cannot be installed right now"
   fi
 }
 

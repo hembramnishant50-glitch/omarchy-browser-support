@@ -59,8 +59,8 @@ Notes:
 - **`menu_glyph`** — leave empty to reuse `glyph`. Fill it only when the menu
   needs a different mark than notifications.
 - **`icon_font`** — leave empty unless you ship a font in `assets/`. See
-  [helium-icon.md](helium-icon.md); four of the five current browsers reuse
-  Nerd Font glyphs precisely to avoid this.
+  [helium-icon.md](helium-icon.md); Vivaldi reuses a Nerd Font glyph precisely
+  to avoid this.
 - **`purge`** — space-separated, relative to `$HOME`, no `..`, no absolute
   paths. The loader rejects anything else. Keep this list to data directories;
   never include `$HOME` itself or a shared cache.
@@ -75,7 +75,7 @@ Append the row anywhere — order is presentation order in `list`, `status`,
 ```bash
 omarchy-browsers list            # the row loads and prints correctly
 omarchy-browsers menu setup      # regenerate the 3 new menu rows
-omarchy-browsers menu status     # should report 18 rows and a clean validation
+omarchy-browsers menu status     # should report 9 rows and a clean validation
 omarchy-browsers doctor          # no new warnings
 ```
 
@@ -123,11 +123,11 @@ Two suites pin the registry so a row cannot be added or broken silently:
 If the new row is the flagship, also update *"helium is the flagship row"* —
 but normally you are appending, so Helium stays first.
 
-Menu row counts appear in `tests/test_menu.sh` (`15` → `18`). Search for the
+Menu row counts appear in `tests/test_menu.sh` (`6` → `9`). Search for the
 number rather than assuming:
 
 ```bash
-grep -rn '"15"\|15 menu rows\|15 browser rows' tests/ lib/
+grep -rn '"6"\|6 menu rows\|6 browser rows' tests/ lib/
 ```
 
 Run the suite:

@@ -83,7 +83,7 @@ rely on. When a message changes, grep for it — several suites pin exact string
 Two suites pin the registry contents, and the menu row count appears in a third:
 
 ```bash
-grep -rn 'helium librewolf\|5 browsers\|15 menu rows\|"15"' tests/
+grep -rn 'helium vivaldi\|2 browsers\|6 menu rows\|"6"' tests/
 ```
 
 Update them together with `lib/browsers.tsv` and follow
@@ -136,7 +136,7 @@ A change that breaks one of these is a bug regardless of intent:
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`. Keep the subject under
-72 characters and imperative — "add floorp row", not "added floorp row". Put the
+72 characters and imperative — "add browser row", not "added browser row". Put the
 reason in the body when it is not obvious.
 
 A pull request should include:
