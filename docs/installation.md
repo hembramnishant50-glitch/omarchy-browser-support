@@ -153,10 +153,11 @@ The default row embeds a check command, so the ✓ updates after the switch.
 ## 6. Remove a browser
 
 ```bash
-cd omarchy-browser-support
-omarchy-browsers remove <name>          # uninstall, keep profiles
-omarchy-browsers remove <name> --purge # uninstall + wipe profile paths
-omarchy-browsers remove all --purge    # full uninstall of the registry
+omarchy-browsers remove helium            # uninstall Helium, keep profile
+omarchy-browsers remove helium --purge    # uninstall Helium + wipe profile paths
+omarchy-browsers remove vivaldi           # uninstall Vivaldi, keep profile
+omarchy-browsers remove vivaldi --purge   # uninstall Vivaldi + wipe profile paths
+omarchy-browsers remove all --purge       # uninstall both + wipe profile paths
 ```
 
 Removing hands the default role to an installed survivor first (or prints a
@@ -168,15 +169,17 @@ warning if none remain).
 
 ```bash
 cd omarchy-browser-support
-./uninstall.sh                 # remove menu block, icon font, and CLI symlink
+./uninstall.sh                 # remove menu block, icon fonts, and CLI symlink
 ./uninstall.sh --keep-menu     # keep the menu integration, drop the CLI
+./uninstall.sh --bin-dir DIR   # if linked into a custom directory
 ```
 
-To also remove the browsers and their profiles first, run:
+Full wipe (browsers + profiles + menu + icon fonts + CLI):
 
 ```bash
 omarchy-browsers remove all --purge
 cd omarchy-browser-support && ./uninstall.sh
+omarchy restart shell
 ```
 
 ---

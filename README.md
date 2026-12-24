@@ -25,9 +25,9 @@ Omarchy's `Super+Space` menu.
 
 <sub>
   <a href="#preview">Preview</a> ·
-  <a href="#supported-browsers">Browsers</a> ·
+  <a href="#installation">Install</a> ·
   <a href="#font-icons">Font Icons</a> ·
-  <a href="#quick-start">Quick Start</a> ·
+  <a href="#supported-browsers">Browsers</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#uninstall">Uninstall</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
@@ -41,18 +41,67 @@ Omarchy's `Super+Space` menu.
 ## Preview
 
 <div align="center">
-  <img src="assets/readme/menu.png" alt="Real screenshot of Omarchy 4.6.2 Browser menu showing Ladybird, Helium dimmed with checkmark and starburst, and Vivaldi selected" width="380">
+  <img src="assets/readme/menu.png" alt="Omarchy 4.6.2 Browser menu showing Ladybird, Helium dimmed with checkmark and starburst icon, and Vivaldi" width="400">
   <br>
-  <sub><b>Real capture (Omarchy 4.6.2)</b> — <code>Super+Space › Install › Browser</code> with Helium's starburst dimmed + <code>✓</code> (<code>disabled</code>), stock Ladybird, and Vivaldi. <i>(Captured right before Vivaldi's custom <code>OmarchyVivaldiIcon</code> glyph was added in v2.1.0.)</i></sub>
+  <sub><b>Omarchy 4.6.2</b> — <code>Super+Space › Install › Browser</code> with Helium's starburst (dimmed + <code>✓</code>), stock Ladybird, and Vivaldi.</sub>
 </div>
 
-<br>
+---
 
-<p align="center">
-  <img src="assets/readme/preview-4.6.svg" alt="Omarchy 4.6.2 menu and CLI preview showing Install › Browser with Helium starburst, Vivaldi circular-V mark, status and doctor output" width="100%">
-  <br>
-  <sub><b>v2.1.0 overview</b> — illustrated menu with both custom brand glyphs (<code>U+E00B</code> &amp; <code>U+E100</code>) alongside CLI output.</sub>
-</p>
+## Installation
+
+### 1. Install the tool &amp; menu integration
+
+```bash
+git clone https://github.com/hembramnishant50-glitch/omarchy-browser-support.git
+cd omarchy-browser-support
+
+./install.sh                  # links CLI into ~/.local/bin + writes menu block + installs icon fonts
+omarchy restart shell         # run once so Qt loads OmarchyHeliumIcon & OmarchyVivaldiIcon
+```
+
+`install.sh` creates a symlink (no files copied), so a later `git pull` updates
+the tool in place. If you move the checkout, re-run `omarchy-browsers menu setup`
+so the menu rows point at the new absolute path.
+
+### 2. Choose which browser to install
+
+**Install Helium only**
+```bash
+omarchy-browsers install helium
+omarchy-browsers default helium       # optional: make Helium the default
+```
+
+**Install Vivaldi only** *(includes `vivaldi-ffmpeg-codecs`)*
+```bash
+omarchy-browsers install vivaldi
+omarchy-browsers default vivaldi      # optional: make Vivaldi the default
+```
+
+**Install both (Helium + Vivaldi)**
+```bash
+omarchy-browsers install all
+omarchy-browsers default helium       # or: omarchy-browsers default vivaldi
+```
+
+**Verify**
+```bash
+omarchy-browsers status               # installed? default? .desktop entry?
+omarchy-browsers doctor               # full diagnostics
+```
+
+<details>
+<summary><b>install.sh options</b></summary>
+
+| Option | Effect |
+|---|---|
+| `--no-menu` | only create the symlink; run `omarchy-browsers menu setup` later |
+| `--bin-dir DIR` | link somewhere other than `$XDG_BIN_HOME` / `~/.local/bin` |
+| `--dry-run` | print every action, change nothing |
+
+</details>
+
+Full walkthrough: [docs/installation.md](docs/installation.md).
 
 ---
 
@@ -66,18 +115,48 @@ Omarchy's `Super+Space` menu.
 
 <br>
 
-- **[Helium](https://helium.computer)** — a Chromium-based browser built around
-  privacy and a deliberately quiet interface. Omarchy ships `helium-browser-bin`
-  in its repository, and this project gives it a real starburst menu icon via
-  the bundled `OmarchyHeliumIcon` font (`U+E00B`).
-- **[Vivaldi](https://vivaldi.com)** — a power-user browser installed together
-  with `vivaldi-ffmpeg-codecs` in one step, rendered with its real circular-V
-  emblem via the bundled `OmarchyVivaldiIcon` font (`U+E100`).
+- **[Helium](https://helium.computer)** — Chromium-based browser built around
+  privacy and a quiet interface. Omarchy ships `helium-browser-bin` in its
+  repository, and this project renders its real starburst emblem using the
+  bundled `OmarchyHeliumIcon` font (`U+E00B`).
+- **[Vivaldi](https://vivaldi.com)** — power-user browser installed together
+  with `vivaldi-ffmpeg-codecs` in one step, and rendered with its real
+  circular-V emblem using the bundled `OmarchyVivaldiIcon` font (`U+E100`).
 
-```bash
-omarchy-browsers install helium vivaldi
-omarchy-browsers default helium
-```
+---
+
+## Font icons
+
+<p align="center">
+  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+E100 in OmarchyVivaldiIcon, and stock Ladybird U+E922 in omarchy font" width="100%">
+</p>
+
+Omarchy renders each menu row's `icon` field as **text** in the row font, not
+as an image. A row can override the font family with `iconFont`, which is how
+both **Helium** and **Vivaldi** display their real brand marks instead of
+generic glyphs.
+
+| Browser | Menu glyph | Font family | Font file | Notification glyph |
+|---|---|---|---|---|
+| **Helium** | `U+E00B` | `OmarchyHeliumIcon` | [OmarchyHeliumIcon.ttf](assets/OmarchyHeliumIcon.ttf) (1.1 KB) | `U+F02A0` |
+| **Vivaldi** | `U+E100` | `OmarchyVivaldiIcon` | [OmarchyVivaldiIcon.ttf](assets/OmarchyVivaldiIcon.ttf) (1.2 KB) | `U+F02AF` |
+| **Ladybird** *(stock)* | `U+E922` | `omarchy` | shipped by Omarchy 4.6 | `U+E922` |
+
+> [!IMPORTANT]
+> **Restart the Omarchy shell once** after running `install.sh` or `menu setup`:
+> ```bash
+> omarchy restart shell
+> ```
+> Qt caches its font database at startup. Until you restart:
+> - **Helium (`U+E00B`)** falls back to **Adwaita Sans** (when installed), which
+>   renders as **`Ḡ`** instead of the starburst.
+> - **Vivaldi (`U+E100`)** uses a private-use codepoint with 0 collisions across
+>   Nerd Fonts, Adwaita Sans, and `omarchy.ttf`, so it fails cleanly as tofu.
+
+Both fonts are byte-reproducible (`make icon` or `uv run --with fonttools
+python3 assets/build-helium-icon-font.py && uv run --with fonttools python3
+assets/build-vivaldi-icon-font.py`), with `lsb=0` and `advance = ink_width` for
+exact centering. Deep dive: [docs/helium-icon.md](docs/helium-icon.md).
 
 ---
 
@@ -95,72 +174,6 @@ supported for `default` switching and removal fallback.
 
 ---
 
-## Font icons
-
-<p align="center">
-  <img src="assets/readme/font-icons.svg" alt="Menu Font Icons reference showing Helium U+E00B in OmarchyHeliumIcon, Vivaldi U+E100 in OmarchyVivaldiIcon, and stock Ladybird U+E922 in omarchy font" width="100%">
-</p>
-
-Omarchy renders each menu row's `icon` field as **text** in the row font, not
-as an image. A row can override the font family with `iconFont`, which is how
-both **Helium** and **Vivaldi** display their real brand marks instead of
-generic glyphs.
-
-| Browser | Menu glyph | Font family | Notification glyph | Notes |
-|---|---|---|---|---|
-| **Helium** | `U+E00B` | `OmarchyHeliumIcon` | `U+F02A0` | Bundled 1.1 KB TTF built from [helium-app-icon.svg](assets/helium-app-icon.svg) |
-| **Vivaldi** | `U+E100` | `OmarchyVivaldiIcon` | `U+F02AF` | Bundled 1.2 KB TTF built from [vivaldi-app-icon.svg](assets/vivaldi-app-icon.svg) (unused PUA codepoint) |
-| **Ladybird** *(stock)* | `U+E922` | `omarchy` | `U+E922` | Shipped by Omarchy 4.6 |
-
-> [!IMPORTANT]
-> **Restart the Omarchy shell once** after the first `menu setup` (or after
-> updating from v2.0 so Qt picks up `OmarchyVivaldiIcon`):
-> ```bash
-> omarchy restart shell
-> ```
-> Qt caches its font database at startup. Until you restart, `U+E00B` cannot
-> resolve to `OmarchyHeliumIcon` — on systems with **Adwaita Sans** installed,
-> Qt falls back to its glyph at `U+E00B`, which renders as **`Ḡ`** instead of
-> the Helium starburst. (`U+E100` for Vivaldi is unused by Nerd Fonts, Adwaita
-> Sans, and Omarchy's font, so it fails cleanly as tofu until restart.)
-
-Both fonts are byte-reproducible (`make icon` or `uv run --with fonttools
-python3 assets/build-*-icon-font.py`), with `lsb=0` and `advance = ink_width`
-for exact centering. Deep dive: [docs/helium-icon.md](docs/helium-icon.md).
-
----
-
-## Quick start
-
-```bash
-git clone https://github.com/hembramnishant50-glitch/omarchy-browser-support.git
-cd omarchy-browser-support
-
-./install.sh                  # link CLI into ~/.local/bin + write menu block + install icon font
-omarchy restart shell         # run once so Qt loads OmarchyHeliumIcon
-omarchy-browsers install helium
-omarchy-browsers default helium
-```
-
-`install.sh` creates a symlink (no files copied), so `git pull` updates the tool
-in place. If you move the checkout, re-run `omarchy-browsers menu setup` so the
-menu rows point at the new absolute path.
-
-<details>
-<summary><b>install.sh options</b></summary>
-
-| Option | Effect |
-|---|---|
-| `--no-menu` | only create the symlink; run `omarchy-browsers menu setup` later |
-| `--bin-dir DIR` | link somewhere other than `$XDG_BIN_HOME` / `~/.local/bin` |
-| `--dry-run` | print every action, change nothing |
-
-</details>
-
-Full walkthrough: [docs/installation.md](docs/installation.md).
-
----
-
 ## Commands
 
 ```text
@@ -174,8 +187,8 @@ omarchy-browsers <command> [options]
 | `default [<name>]` | print the default browser, or make `<name>` the default |
 | `status [--json]` | installed? default? which `.desktop` owns `http(s)`? |
 | `list` | print the managed registry (alias: `ls`) |
-| `menu setup` | install the icon font and (re)write the managed menu block |
-| `menu teardown` | remove the managed block and icon font (keeps browsers) |
+| `menu setup` | install both icon fonts and (re)write the managed menu block |
+| `menu teardown` | remove the managed block and both icon fonts (keeps browsers) |
 | `menu status` | show menu file path, row count, font status, and validation |
 | `doctor` | environment, menu, default-browser, and package diagnostics |
 | `version` | tool, Omarchy, and registry versions |
@@ -194,8 +207,6 @@ Examples:
 omarchy-browsers status                   # table with yes/no and ✓ on default
 omarchy-browsers status --json | jq .     # stable schema: 1 JSON for scripts
 omarchy-browsers --dry-run install all    # rehearse installing Helium + Vivaldi
-omarchy-browsers install vivaldi          # installs vivaldi + vivaldi-ffmpeg-codecs
-omarchy-browsers remove vivaldi --purge
 omarchy-browsers default                  # prints e.g. helium.desktop
 ```
 
@@ -240,23 +251,24 @@ Super+Space › Setup › Defaults › Browser Helium & Vivaldi (✓ on the curr
 
 ---
 
-## Architecture & development
+## Architecture &amp; development
 
 ```text
 bin/omarchy-browsers   dispatcher: parsing, help, exit codes
 lib/browsers.tsv       single source of truth (Helium + Vivaldi, 10 columns)
 lib/core.sh            registry loader, install/remove/default/status
-lib/menu.sh            managed menu block, icon font, atomic write, validation
+lib/menu.sh            managed menu block, icon fonts, atomic write, validation
 lib/doctor.sh          ok / warn / fail diagnostics
-assets/                Helium SVG, reproducible TTF, build script, README art
+assets/                Helium & Vivaldi SVGs, reproducible TTFs, build scripts
 tests/                 9 hermetic suites with Omarchy 4.6.2 fixtures
 docs/                  architecture, adding a browser, install, icon, troubleshooting
 ```
 
 ```bash
-tests/run.sh                 # 9 suites, sandboxed HOME
+tests/run.sh                 # 9 suites, 160 checks, sandboxed HOME
 tests/run.sh menu --verbose  # one suite, full output
 make check                   # bash -n + shellcheck (if installed) + tests
+make icon                    # rebuild OmarchyHeliumIcon.ttf + OmarchyVivaldiIcon.ttf
 ```
 
 All tests run in a throwaway `HOME` with stubbed `omarchy`, `pacman`, `xdg-*`,
@@ -267,36 +279,52 @@ and `fc-cache`, plus fixture copies of Omarchy 4.6.2's `omarchy-menu.jsonc` and
 
 ## Uninstall
 
-Three clean layers:
+Every layer can be removed independently:
 
-**1. Remove browsers**
+### Remove Helium only
 ```bash
-omarchy-browsers remove vivaldi --purge   # just one (with profile data)
-omarchy-browsers remove all --purge       # remove Helium & Vivaldi + profiles
+omarchy-browsers remove helium            # keep profile data
+omarchy-browsers remove helium --purge    # uninstall + wipe ~/.config/helium, ~/.local/share/helium, ~/.cache/helium
 ```
 
-**2. Remove only the menu integration (keeps browsers & CLI)**
+### Remove Vivaldi only
+```bash
+omarchy-browsers remove vivaldi           # keep profile data (removes vivaldi + vivaldi-ffmpeg-codecs)
+omarchy-browsers remove vivaldi --purge   # uninstall + wipe ~/.config/vivaldi, ~/.cache/vivaldi, ~/.local/share/vivaldi
+```
+
+### Remove both browsers
+```bash
+omarchy-browsers remove all               # keep profile data
+omarchy-browsers remove all --purge       # uninstall Helium & Vivaldi + wipe their profiles
+```
+
+### Remove menu &amp; icon fonts only *(keeps browsers &amp; CLI)*
 ```bash
 omarchy-browsers menu teardown
+omarchy restart shell                     # optional: unload removed icon fonts
 ```
 
-**3. Uninstall the tool itself (keeps browsers & profiles)**
+### Uninstall the tool itself *(keeps browsers &amp; profiles)*
 ```bash
 cd omarchy-browser-support
-./uninstall.sh                 # remove managed menu block, icon font, and CLI symlink
-./uninstall.sh --keep-menu     # keep the menu integration, drop only the CLI symlink
-./uninstall.sh --bin-dir DIR   # if linked into a custom directory
+./uninstall.sh                            # remove managed menu block, icon fonts, and CLI symlink
+./uninstall.sh --keep-menu                # keep the menu integration, drop only the CLI symlink
+./uninstall.sh --bin-dir DIR              # if linked into a custom directory
 ```
 
-**Full wipe (browsers + profiles + menu + CLI)**
+### Full wipe *(browsers + profiles + menu + icon fonts + CLI)*
 ```bash
 omarchy-browsers remove all --purge
 cd omarchy-browser-support && ./uninstall.sh
+omarchy restart shell                     # optional: unload removed icon fonts
 ```
 
-> If you removed your default browser, point the default at a survivor (e.g.
-> `omarchy default browser chrome` or `omarchy default browser firefox`) before
-> removing the tool.
+> [!NOTE]
+> `uninstall.sh` only deletes the `~/.local/bin/omarchy-browsers` symlink if it
+> points back at this checkout. If you removed your default browser, set a
+> surviving default (e.g. `omarchy default browser chrome`, `firefox`, or
+> `ladybird`) before uninstalling.
 
 ---
 
@@ -304,7 +332,7 @@ cd omarchy-browser-support && ./uninstall.sh
 
 | Symptom | Fix |
 |---|---|
-| Helium shows `Ḡ`, a box, or a blank cell | `omarchy-browsers menu setup`, then run `omarchy restart shell` once |
+| Helium shows `Ḡ` or Vivaldi shows a box | `omarchy-browsers menu setup`, then run `omarchy restart shell` once |
 | Browser submenus are empty | `omarchy-browsers menu setup` |
 | Installed browser still selectable in Install | check `pacman -Q <primary-pkg>` and `omarchy-browsers status` |
 | Menu rows point at an old path | you moved the checkout — rerun `omarchy-browsers menu setup` |
@@ -322,7 +350,7 @@ More details in [docs/troubleshooting.md](docs/troubleshooting.md).
 | [docs/installation.md](docs/installation.md) | step-by-step install, Helium & Vivaldi guides, switching, removing, uninstalling |
 | [docs/architecture.md](docs/architecture.md) | layout, command flow, registry contract, invariants |
 | [docs/adding-a-browser.md](docs/adding-a-browser.md) | add a browser back or add your own |
-| [docs/helium-icon.md](docs/helium-icon.md) | the `U+E00B` glyph, font build, advance-width trap, Qt cache |
+| [docs/helium-icon.md](docs/helium-icon.md) | icon glyph font design, advance-width trap, Qt cache |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | every symptom and its fix |
 | [CHANGELOG.md](CHANGELOG.md) | release history (`2.1.0` — custom Vivaldi icon + fresh preview) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | test harness, style, pull requests |
