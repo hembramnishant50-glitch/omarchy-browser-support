@@ -161,10 +161,39 @@ exact centering. Deep dive: [docs/helium-icon.md](docs/helium-icon.md).
 
 ## Supported browsers
 
-| | Browser | Package | Source | Command | Desktop ID | `--purge` paths (under `$HOME`) |
-|---|---|---|---|---|---|---|
-| <img src="assets/helium-app-icon.svg" width="18" alt=""> | **Helium** | `helium-browser-bin` | Omarchy repo | `helium-browser` | `helium.desktop` | `.config/helium` `.local/share/helium` `.cache/helium` |
-| <img src="assets/vivaldi-app-icon.svg" width="18" alt=""> | **Vivaldi** | `vivaldi` + `vivaldi-ffmpeg-codecs` | official repo | `vivaldi` | `vivaldi-stable.desktop` | `.config/vivaldi` `.cache/vivaldi` `.local/share/vivaldi` |
+<table>
+  <thead>
+    <tr>
+      <th align="center">Icon</th>
+      <th>Browser</th>
+      <th>Package</th>
+      <th>Source</th>
+      <th>Command</th>
+      <th>Desktop ID</th>
+      <th><code>--purge</code> paths (under <code>$HOME</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="56"><img src="assets/helium-app-icon.svg" width="32" height="32" alt="Helium"></td>
+      <td><b>Helium</b></td>
+      <td><code>helium-browser-bin</code></td>
+      <td>Omarchy repo</td>
+      <td><code>helium-browser</code></td>
+      <td><code>helium.desktop</code></td>
+      <td><code>.config/helium</code> <code>.local/share/helium</code> <code>.cache/helium</code></td>
+    </tr>
+    <tr>
+      <td align="center" width="56"><img src="assets/vivaldi-app-icon.svg" width="32" height="32" alt="Vivaldi"></td>
+      <td><b>Vivaldi</b></td>
+      <td><code>vivaldi</code> + <code>vivaldi-ffmpeg-codecs</code></td>
+      <td>official repo</td>
+      <td><code>vivaldi</code></td>
+      <td><code>vivaldi-stable.desktop</code></td>
+      <td><code>.config/vivaldi</code> <code>.cache/vivaldi</code> <code>.local/share/vivaldi</code></td>
+    </tr>
+  </tbody>
+</table>
 
 Both browsers install directly from official/Omarchy repositories — no AUR
 build required. Omarchy's stock browsers (**Chromium**, **Chrome**, **Brave**,
