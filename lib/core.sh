@@ -402,7 +402,7 @@ current_default_desktop() {
   fi
   if [[ -z $desktop || $desktop == omarchy-browser.desktop ]] &&
     command -v xdg-mime >/dev/null 2>&1; then
-    desktop=$(XDG_CURRENT_DESKTOP= xdg-mime query default x-scheme-handler/https 2>/dev/null || true)
+    desktop=$(XDG_CURRENT_DESKTOP='' xdg-mime query default x-scheme-handler/https 2>/dev/null || true)
   fi
   # omarchy-browser.desktop is Omarchy's own redirect stub, not a browser.
   [[ $desktop == omarchy-browser.desktop ]] && desktop=''
